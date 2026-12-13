@@ -9,14 +9,23 @@ export default async function handler(req, res) {
   }
 
   const symbol = String(req.query.symbol || "BTC/USD").slice(0, 32);
-  const interval = ["1day", "1week", "1month"].includes(req.query.interval)
-    ? req.query.interval
-    : "1day";
+  const ranges = {
+  "1day": { interval: "1h", outputsize: 24 },
+  "1week": { interval: "1h", outputsize: 168 },
+  "1month": { interval: "1day", outputsize: 30 },
+  "3month": { interval: "1day", outputsize: 90 },
+  "6month": { interval: "1day", outputsize: 180 },
+  "1year": { interval: "1week", outputsize: 52 },
+  "5year": { interval: "1month", outputsize: 60 },
+  "all": { interval: "1month", outputsize: 5000 }
+};
+
+const selectedRange = ranges[req.query.interval] || ranges["1day"];
 
   const url = new URL("https://api.twelvedata.com/time_series");
   url.searchParams.set("symbol", symbol);
-  url.searchParams.set("interval", interval);
-  url.searchParams.set("outputsize", "90");
+  url.searchParams.set("interval", selectedRange.interval);
+  url.searchParams.set("outputsize", String(selectedRange.outputsize));
   url.searchParams.set("apikey", key);
 
   try {
