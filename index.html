@@ -9,6 +9,37 @@
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% -20%,#17283b 0,transparent 40%),var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
 button,input{font:inherit}button{cursor:pointer}.shell{max-width:1440px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#55a7ff,#7358d8);display:grid;place-items:center;font-size:21px;font-weight:900}.brand h1{font-size:18px;letter-spacing:.12em;margin:0}.brand small{display:block;color:var(--muted);letter-spacing:.12em;font-size:10px;margin-top:2px}.pill{border:1px solid var(--line);padding:7px 11px;border-radius:20px;color:var(--muted);font-size:12px}
 .grid{display:grid;grid-template-columns:290px minmax(0,1fr);gap:16px}.panel{background:linear-gradient(180deg,#121c29,#0f1722);border:1px solid var(--line);border-radius:16px;overflow:hidden}.panelhead{padding:16px 17px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.panelhead h2{font-size:12px;letter-spacing:.12em;margin:0}.muted{color:var(--muted)}.watchlist{padding:7px}.asset{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;background:transparent;border:0;color:var(--text);padding:11px;border-radius:10px}.asset:hover,.asset.active{background:#1a293a}.asset-left{display:flex;align-items:center;gap:10px}.coin{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#203148;font-weight:700;font-size:11px}.asset strong{display:block;font-size:13px}.asset small{color:var(--muted);font-size:11px}.asset-right{text-align:right}.asset-right b{display:block;font-size:12px}.change{font-size:11px;color:var(--green)}.add{border:1px dashed #40536a;background:transparent;color:#b8c7d9;border-radius:9px;padding:9px 12px;width:calc(100% - 14px);margin:7px}.maincol{display:grid;gap:16px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.metric{padding:15px 17px}.metric label{font-size:11px;color:var(--muted);letter-spacing:.08em}.metric strong{display:block;font-size:20px;margin-top:6px}.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.toolbar button{background:#172333;border:1px solid var(--line);color:#c7d3e1;border-radius:8px;padding:7px 10px;font-size:12px}.toolbar button.active{background:#24466a;border-color:#3976ae;color:white}.chartwrap{padding:16px;height:370px;position:relative}.charttitle{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.charttitle h2{margin:0;font-size:16px}.charttitle p{margin:3px 0 0;color:var(--muted);font-size:12px}.lower{display:grid;grid-template-columns:1fr 1fr;gap:16px}.contentpad{padding:16px}.tag{color:#a9cfff;background:#1b3550;padding:4px 7px;border-radius:6px;font-size:10px}.foot{color:#68788d;text-align:center;font-size:11px;padding:18px}.modal{display:none;position:fixed;inset:0;background:#000a;z-index:10;place-items:center;padding:20px}.modal.show{display:grid}.dialog{width:min(400px,100%);background:#121d2a;border:1px solid var(--line);border-radius:16px;padding:20px}.dialog h3{margin:0 0 15px}.dialog input{width:100%;padding:12px;background:#0b131e;border:1px solid var(--line);border-radius:9px;color:white;margin:7px 0 14px}.actions{display:flex;justify-content:flex-end;gap:8px}.primary{background:#347fc1!important;border-color:#347fc1!important;color:white!important}.notice{font-size:11px;color:var(--muted);margin-top:10px}
+
+/* MARKET NOMAD — EXPANDED CHART */
+#chartPanel.expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  border-radius: 0;
+  background: #090e15;
+  padding: 12px;
+}
+
+#chartPanel.expanded .chartwrap {
+  height: calc(100vh - 190px);
+  min-height: 300px;
+}
+
+#chartPanel.expanded .charttitle {
+  padding-top: 12px;
+}
+
+#expandChartBtn {
+  background: #24466a;
+  border: 1px solid #3976ae;
+  color: white;
+  border-radius: 8px;
+  padding: 7px 11px;
+  font-size: 12px;
+}
 @media(max-width:850px){.grid{grid-template-columns:1fr}.watchlist{display:grid;grid-template-columns:repeat(2,1fr)}.metrics{grid-template-columns:repeat(2,1fr)}.lower{grid-template-columns:1fr}.chartwrap{height:300px}.shell{padding:14px}.top{align-items:flex-start}}
 </style></head>
 <body><div class="shell">
@@ -22,7 +53,7 @@ button,input{font:inherit}button{cursor:pointer}.shell{max-width:1440px;margin:a
 <div class="panel metric"><label>24H CHANGE</label><strong id="metricChange">—</strong></div>
 <div class="panel metric"><label>DATA STATUS</label><strong style="font-size:14px" id="metricStatus">Sample view</strong></div>
 </section>
-<section class="panel"><div class="panelhead charttitle"><div><h2 id="chartName">Bitcoin · BTC/USD</h2><p id="chartSub">Connect your data key for market quotes</p></div><div class="toolbar"><button class="active tf" data-tf="1day">1D</button><button class="tf" data-tf="1week">1W</button><button class="tf" data-tf="1month">1M</button></div></div><div class="chartwrap"><canvas id="priceChart"></canvas></div><div class="panelhead"><div class="toolbar"><button class="indicator active" data-ind="ema">EMA</button><button class="indicator" data-ind="sma">SMA</button><button class="indicator" data-ind="rsi">RSI</button><button class="indicator" data-ind="volume">Volume</button></div><span class="muted" style="font-size:11px">Indicator controls are UI placeholders in this starter build</span></div></section>
+<section class="panel" id="chartPanel"><div class="panelhead charttitle"><div><h2 id="chartName">Bitcoin · BTC/USD</h2><p id="chartSub">Connect your data key for market quotes</p></div><div class="toolbar"><button class="active tf" data-tf="1day">1D</button><button class="tf" data-tf="1week">1W</button><button class="tf" data-tf="1month">1M</button><button id="expandChartBtn" type="button">⛶ Expand</button></div></div><div class="chartwrap"><canvas id="priceChart"></canvas></div><div class="panelhead"><div class="toolbar"><button class="indicator active" data-ind="ema">EMA</button><button class="indicator" data-ind="sma">SMA</button><button class="indicator" data-ind="rsi">RSI</button><button class="indicator" data-ind="volume">Volume</button></div><span class="muted" style="font-size:11px">Indicator controls are UI placeholders in this starter build</span></div></section>
 <div class="lower"><section class="panel"><div class="panelhead"><h2>MARKET SNAPSHOT</h2><span class="tag">WATCHLIST</span></div><div class="contentpad"><div id="snapshot" class="muted">Choose an asset to view its chart and quote.</div></div></section><section class="panel"><div class="panelhead"><h2>MARKET NOMAD NOTES</h2><span class="tag">PERSONAL</span></div><div class="contentpad"><textarea id="notes" placeholder="Track levels, catalysts, cycle notes, and ideas…" style="width:100%;height:105px;resize:vertical;background:#0b131e;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:11px"></textarea><div class="notice">Notes are saved in this browser on this device.</div></div></section></div>
 </main></div><div class="foot">MARKET NOMAD · BEYOND THE NOISE · Personal research dashboard</div></div>
 <div class="modal" id="modal"><div class="dialog"><h3>Add to watchlist</h3><label class="muted" for="newSymbol">Ticker or provider symbol</label><input id="newSymbol" placeholder="e.g. TSLA or SOL/USD"><div class="actions"><button id="cancelAdd">Cancel</button><button class="primary" id="saveAdd">Add asset</button></div><div class="notice">Examples: BTC/USD, XAU/USD, NVDA.</div></div></div>
@@ -40,5 +71,21 @@ document.getElementById("addBtn").onclick=()=>document.getElementById("modal").c
 document.querySelectorAll(".tf").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tf").forEach(x=>x.classList.remove("active"));b.classList.add("active");timeframe=b.dataset.tf;selectAsset(selected)});
 document.querySelectorAll(".indicator").forEach(b=>b.onclick=()=>b.classList.toggle("active"));
 document.getElementById("notes").value=localStorage.getItem("mn-notes")||"";document.getElementById("notes").oninput=e=>localStorage.setItem("mn-notes",e.target.value);
+
+// MARKET NOMAD — FULL-SCREEN CHART CONTROL
+const expandButton = document.getElementById("expandChartBtn");
+const chartPanel = document.getElementById("chartPanel");
+
+expandButton.addEventListener("click", () => {
+  const expanded = chartPanel.classList.toggle("expanded");
+
+  expandButton.textContent = expanded ? "✕ Close" : "⛶ Expand";
+
+  document.body.style.overflow = expanded ? "hidden" : "";
+
+  if (chart) {
+    setTimeout(() => chart.resize(), 150);
+  }
+});
 renderList();draw(sample);selectAsset(selected);
 </script></body></html>
