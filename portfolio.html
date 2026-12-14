@@ -100,6 +100,66 @@ button:hover {
   background: #1d4ed8;
 }
 
+/* Portfolio investment form */
+.investment-form {
+  background: #151e32;
+  border: 1px solid #26344d;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin: 16px 0;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.form-group label {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.form-group input,
+.form-group select {
+  background: #0b1020;
+  color: white;
+  border: 1px solid #334155;
+  border-radius: 7px;
+  padding: 12px;
+  width: 100%;
+}
+
+.investment-form button {
+  margin-top: 8px;
+}
+
+.holding-item {
+  background: #151e32;
+  border: 1px solid #26344d;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 10px;
+}
+
+.holding-item p {
+  color: #94a3b8;
+  margin-bottom: 5px;
+}
+
+.transaction-item {
+  border-bottom: 1px solid #26344d;
+  padding: 13px 0;
+  color: #cbd5e1;
+}
+
 @media(max-width: 600px) {
   body {
     padding: 14px;
@@ -144,7 +204,68 @@ button:hover {
   </div>
 </div>
 
+
+<div class="investment-form">
+  <h2>Add Investment</h2>
+  <p class="subtitle">Record a purchase or sale.</p>
+
+  <form id="investmentForm">
+    <div class="form-grid">
+
+      <div class="form-group">
+        <label>Transaction Type</label>
+        <select id="transactionType" required>
+          <option value="buy">Buy</option>
+          <option value="sell">Sell</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Asset Category</label>
+        <select id="assetCategory" required>
+          <option value="Crypto">Crypto</option>
+          <option value="Stock">Stock</option>
+          <option value="ETF">ETF</option>
+          <option value="Gold">Gold</option>
+          <option value="Silver">Silver</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Asset Name</label>
+        <input id="assetName" placeholder="Bitcoin" required>
+      </div>
+
+      <div class="form-group">
+        <label>Symbol</label>
+        <input id="assetSymbol" placeholder="BTC" required>
+      </div>
+
+      <div class="form-group">
+        <label>Quantity</label>
+        <input id="assetQuantity" type="number" min="0.00000001" step="any" placeholder="0.50" required>
+      </div>
+
+      <div class="form-group">
+        <label>Price Per Unit ($)</label>
+        <input id="assetPrice" type="number" min="0.00000001" step="any" placeholder="95000" required>
+      </div>
+
+      <div class="form-group">
+        <label>Transaction Date</label>
+        <input id="transactionDate" type="date" required>
+      </div>
+
+    </div>
+
+    <button type="submit">Save Transaction</button>
+  </form>
+</div>
+
 <h2 class="section-title">My Holdings</h2>
+<div id="holdingsList" class="empty">
+  Your investments will appear here.
+</div>
 
 <div class="empty">
   <h3>Your portfolio starts here.</h3>
@@ -153,10 +274,224 @@ button:hover {
 
 <h2 class="section-title">Recent Transactions</h2>
 
-<div class="empty">
-  <p>Your purchases and sales will appear here.</p>
+<div id="transactionsList" class="empty">
+  Your purchases and sales will appear here.
 </div>
 
-</div>
+</div> 
+
+<script>
+const STORAGE_KEY = "mn-portfolio-transactions";
+
+let transactions = JSON.parse(
+  localStorage.getItem(STORAGE_KEY) || "[]"
+);
+
+const money = value =>
+  new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD"
+  }).format(value);
+
+const number = value =>
+  Number(value).toLocaleString("en-US", {
+    maximumFractionDigits: 8
+  });
+
+function calculateHoldings() {
+  const assets = {};
+
+  const sorted = [...transactions].sort((a, b) =>
+    a.date.localeCompare(b.date)
+  );
+
+  sorted.forEach(tx => {
+    const key = tx.symbol.toUpperCase();
+
+    if (!assets[key]) {
+      assets[key] = {
+        name: tx.name,
+        symbol: key,
+        category: tx.category,
+        quantity: 0,
+        cost: 0
+      };
+    }
+
+    const asset = assets[key];
+
+    if (tx.type === "buy") {
+      asset.quantity += tx.quantity;
+      asset.cost += tx.quantity * tx.price;
+    } else {
+      if (tx.quantity > asset.quantity) return;
+
+      const averageCost = asset.quantity > 0
+        ? asset.cost / asset.quantity
+        : 0;
+
+      asset.quantity -= tx.quantity;
+      asset.cost -= averageCost * tx.quantity;
+    }
+  });
+
+  return Object.values(assets).filter(
+    asset => asset.quantity > 0.000000001
+  );
+}
+
+function renderPortfolio() {
+  const holdings = calculateHoldings();
+
+  const totalInvested = holdings.reduce(
+    (sum, asset) => sum + asset.cost, 0
+  );
+
+  document.getElementById("totalInvested").textContent =
+    money(totalInvested);
+
+  // Live market prices will be connected in a later step.
+  document.getElementById("portfolioValue").textContent =
+    "Pending prices";
+
+  document.getElementById("totalProfit").textContent =
+    "Pending prices";
+
+  document.getElementById("totalReturn").textContent =
+    "Pending prices";
+
+  const holdingsList = document.getElementById("holdingsList");
+
+  if (!holdings.length) {
+    holdingsList.className = "empty";
+    holdingsList.innerHTML = "Your investments will appear here.";
+  } else {
+    holdingsList.className = "";
+
+    holdingsList.innerHTML = holdings.map(asset => {
+      const averageCost = asset.cost / asset.quantity;
+
+      return `
+        <div class="holding-item">
+          <h3>${escapeHTML(asset.name)}
+            (${escapeHTML(asset.symbol)})</h3>
+          <p>${escapeHTML(asset.category)}</p>
+          <p>Quantity: ${number(asset.quantity)}</p>
+          <p>Average Cost: ${money(averageCost)}</p>
+          <p>Total Cost Basis: ${money(asset.cost)}</p>
+        </div>
+      `;
+    }).join("");
+  }
+
+  const transactionList =
+    document.getElementById("transactionsList");
+
+  if (transactionList) {
+    if (!transactions.length) {
+      transactionList.className = "empty";
+      transactionList.textContent =
+        "Your purchases and sales will appear here.";
+    } else {
+      transactionList.className = "";
+
+      transactionList.innerHTML = [...transactions]
+        .reverse()
+        .map(tx => `
+          <div class="transaction-item">
+            <strong>${tx.type.toUpperCase()}</strong>
+            — ${escapeHTML(tx.name)}
+            (${escapeHTML(tx.symbol)})
+            <br>
+            ${number(tx.quantity)} units at ${money(tx.price)}
+            <br>
+            <small>${escapeHTML(tx.date)}</small>
+          </div>
+        `).join("");
+    }
+  }
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+document.getElementById("transactionDate").value =
+  new Date().toISOString().slice(0, 10);
+
+document.getElementById("investmentForm")
+  .addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const type =
+      document.getElementById("transactionType").value;
+
+    const category =
+      document.getElementById("assetCategory").value;
+
+    const name =
+      document.getElementById("assetName").value.trim();
+
+    const symbol =
+      document.getElementById("assetSymbol").value.trim().toUpperCase();
+
+    const quantity =
+      Number(document.getElementById("assetQuantity").value);
+
+    const price =
+      Number(document.getElementById("assetPrice").value);
+
+    const date =
+      document.getElementById("transactionDate").value;
+
+    if (!name || !symbol || !date ||
+        !Number.isFinite(quantity) || quantity <= 0 ||
+        !Number.isFinite(price) || price <= 0) {
+      alert("Please enter valid investment details.");
+      return;
+    }
+
+    const existing = calculateHoldings().find(
+      asset => asset.symbol === symbol
+    );
+
+    if (type === "sell" &&
+        (!existing || quantity > existing.quantity + 0.000000001)) {
+      alert("You cannot sell more than your recorded holdings.");
+      return;
+    }
+
+    transactions.push({
+      type,
+      category,
+      name,
+      symbol,
+      quantity,
+      price,
+      date
+    });
+
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(transactions)
+    );
+
+    this.reset();
+
+    document.getElementById("transactionDate").value =
+      new Date().toISOString().slice(0, 10);
+
+    renderPortfolio();
+    alert("Transaction saved!");
+  });
+
+renderPortfolio();
+</script>
 </body>
 </html>
