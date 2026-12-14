@@ -1,0 +1,858 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Market Nomad | Allocation</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+<style>
+:root {
+  --bg:#080d16;
+  --panel:#101927;
+  --panel2:#142033;
+  --line:#233249;
+  --text:#edf3fc;
+  --muted:#91a0b5;
+  --green:#25d69a;
+  --red:#ff647c;
+  --blue:#6aa9ff;
+  --gold:#e8bd63;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  padding:20px;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,system-ui,-apple-system,sans-serif;
+}
+
+.container {
+  max-width:1200px;
+  margin:auto;
+}
+
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+  padding:8px 0 22px;
+  margin-bottom:22px;
+  border-bottom:1px solid var(--line);
+}
+
+.brand {
+  font-size:21px;
+  font-weight:900;
+  letter-spacing:1.2px;
+}
+
+.brand span { color:var(--green); }
+
+.subtitle,.muted { color:var(--muted); }
+
+.subtitle {
+  font-size:13px;
+  margin-top:6px;
+}
+
+button,a.button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:10px 14px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:#172337;
+  color:var(--text);
+  font-weight:800;
+  text-decoration:none;
+  cursor:pointer;
+  font-size:13px;
+}
+
+.primary {
+  background:var(--green);
+  color:#06130f;
+  border-color:var(--green);
+}
+
+button:disabled {
+  opacity:.55;
+  cursor:wait;
+}
+
+.summary {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:13px;
+  margin-bottom:16px;
+}
+
+.card,.panel {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:17px;
+}
+
+.card-label {
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:10px;
+}
+
+.card-value {
+  font-size:clamp(20px,3vw,27px);
+  font-weight:850;
+  overflow-wrap:anywhere;
+}
+
+.card-sub {
+  font-size:11px;
+  color:var(--muted);
+  margin-top:7px;
+}
+
+.toolbar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin:18px 0;
+}
+
+.status {
+  font-size:12px;
+  color:var(--muted);
+  margin:10px 0 18px;
+  min-height:18px;
+}
+
+.section-title {
+  font-size:17px;
+  margin:26px 0 12px;
+}
+
+.chart-layout {
+  display:grid;
+  grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
+  gap:15px;
+  align-items:center;
+}
+
+.chart-wrap {
+  position:relative;
+  width:100%;
+  max-width:430px;
+  height:340px;
+  margin:auto;
+}
+
+.legend {
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.legend-item {
+  display:grid;
+  grid-template-columns:12px minmax(0,1fr) auto;
+  align-items:center;
+  gap:10px;
+  padding:11px;
+  background:#121e2e;
+  border:1px solid var(--line);
+  border-radius:10px;
+}
+
+.legend-dot {
+  width:11px;
+  height:11px;
+  border-radius:50%;
+}
+
+.legend-name {
+  font-size:13px;
+  font-weight:800;
+}
+
+.legend-detail {
+  font-size:11px;
+  color:var(--muted);
+  margin-top:4px;
+}
+
+.legend-percent {
+  font-size:14px;
+  font-weight:850;
+  text-align:right;
+}
+
+.category-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;
+}
+
+.category-card {
+  background:#121e2e;
+  border:1px solid var(--line);
+  border-radius:11px;
+  padding:14px;
+}
+
+.category-name {
+  font-size:12px;
+  color:var(--muted);
+}
+
+.category-value {
+  font-size:18px;
+  font-weight:850;
+  margin-top:8px;
+}
+
+.category-percent {
+  font-size:12px;
+  color:var(--muted);
+  margin-top:5px;
+}
+
+.asset-table {
+  width:100%;
+  border-collapse:collapse;
+}
+
+.asset-table th,.asset-table td {
+  text-align:left;
+  padding:13px 10px;
+  border-bottom:1px solid var(--line);
+  font-size:12px;
+}
+
+.asset-table th {
+  color:var(--muted);
+  font-weight:700;
+}
+
+.asset-table td:last-child,
+.asset-table th:last-child {
+  text-align:right;
+}
+
+.asset-name { font-weight:800; }
+
+.asset-symbol {
+  color:var(--muted);
+  font-size:11px;
+  margin-top:4px;
+}
+
+.bar {
+  height:6px;
+  background:#263449;
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:7px;
+  min-width:65px;
+}
+
+.bar-fill {
+  height:100%;
+  border-radius:20px;
+}
+
+.empty {
+  text-align:center;
+  color:var(--muted);
+  padding:28px 14px;
+  background:var(--panel);
+  border:1px dashed var(--line);
+  border-radius:14px;
+}
+
+.warning {
+  color:var(--gold);
+  font-size:12px;
+  margin-top:12px;
+}
+
+.footer {
+  text-align:center;
+  padding:28px 0 10px;
+}
+
+.footer a {
+  color:var(--muted);
+  text-decoration:none;
+  font-size:12px;
+}
+
+@media(max-width:750px) {
+  .chart-layout { grid-template-columns:1fr; }
+  .category-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
+@media(max-width:480px) {
+  body { padding:13px; }
+  .summary { grid-template-columns:repeat(2,minmax(0,1fr));gap:9px; }
+  .card { padding:13px; }
+  .chart-wrap { height:290px; }
+  .asset-table th,.asset-table td { padding:11px 6px;font-size:10px; }
+}
+</style>
+</head>
+
+<body>
+<main class="container">
+
+<header>
+  <div>
+    <div class="brand">MARKET <span>NOMAD</span></div>
+    <div class="subtitle">Your portfolio allocation.</div>
+  </div>
+  <a class="button" href="/portfolio.html">← Back to Portfolio</a>
+</header>
+
+<section class="summary">
+  <div class="card">
+    <div class="card-label">TOTAL PRICED PORTFOLIO</div>
+    <div class="card-value" id="totalValue">—</div>
+    <div class="card-sub">Current market value of priced holdings</div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">NUMBER OF ASSETS</div>
+    <div class="card-value" id="assetCount">0</div>
+    <div class="card-sub">Assets with an open balance</div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">PRICE COVERAGE</div>
+    <div class="card-value" id="coverage">—</div>
+    <div class="card-sub">Holdings with available market prices</div>
+  </div>
+</section>
+
+<div class="toolbar">
+  <div>
+    <strong>Portfolio Allocation</strong>
+    <div class="card-sub">Based on current market value, not purchase cost.</div>
+  </div>
+  <button class="primary" id="refreshBtn">↻ Refresh Allocation</button>
+</div>
+
+<div class="status" id="status" role="status">
+  Loading your portfolio...
+</div>
+
+<section class="panel">
+  <h2 class="section-title" style="margin-top:0">Asset Breakdown</h2>
+
+  <div class="chart-layout">
+    <div class="chart-wrap">
+      <canvas id="allocationChart"></canvas>
+    </div>
+    <div class="legend" id="assetLegend">
+      <div class="empty">Your assets will appear here.</div>
+    </div>
+  </div>
+
+  <div class="warning" id="priceWarning"></div>
+</section>
+
+<h2 class="section-title">Category Allocation</h2>
+<section class="category-grid" id="categoryGrid">
+  <div class="empty">Waiting for portfolio data...</div>
+</section>
+
+<h2 class="section-title">Individual Holdings</h2>
+<section class="panel">
+  <div style="overflow-x:auto">
+    <table class="asset-table">
+      <thead>
+        <tr>
+          <th>ASSET</th>
+          <th>VALUE</th>
+          <th>ALLOCATION</th>
+        </tr>
+      </thead>
+      <tbody id="assetRows">
+        <tr><td colspan="3">Loading holdings...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="footer">
+  <a href="/portfolio.html">← Back to Portfolio</a>
+</div>
+
+</main>
+
+<script>
+const STORAGE_KEY = "mn-portfolio-transactions";
+
+const colors = [
+  "#25d69a",
+  "#6aa9ff",
+  "#e8bd63",
+  "#b18aff",
+  "#ff647c",
+  "#42c5c9",
+  "#ff9d66",
+  "#91a0b5",
+  "#d7e36a",
+  "#e18ac7",
+  "#7895ff",
+  "#b8d6a0"
+];
+
+const categoryColors = {
+  Crypto:"#6aa9ff",
+  Stock:"#25d69a",
+  ETF:"#e8bd63",
+  Gold:"#e8bd63",
+  Silver:"#b18aff"
+};
+
+const $ = id => document.getElementById(id);
+
+let chart = null;
+let isRefreshing = false;
+
+function money(value) {
+  return new Intl.NumberFormat("en-US", {
+    style:"currency",
+    currency:"USD",
+    maximumFractionDigits:2
+  }).format(value);
+}
+
+function quantityFormat(value) {
+  return Number(value).toLocaleString("en-US", {
+    maximumFractionDigits:8
+  });
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+function loadTransactions() {
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem(STORAGE_KEY) || "[]"
+    );
+
+    if (!Array.isArray(saved)) return [];
+
+    return saved.map(tx => ({
+      ...tx,
+      quantity:Number(tx.quantity),
+      price:Number(tx.price),
+      fees:Number(tx.fees || 0)
+    }));
+
+  } catch(error) {
+    $("status").textContent =
+      "Unable to read saved portfolio data. Do not clear browser data.";
+    return null;
+  }
+}
+
+// Same average-cost accounting approach as the portfolio page.
+function calculateLedger(list) {
+  const assets = {};
+
+  const sorted = list
+    .map((tx,index) => ({...tx,index}))
+    .sort((a,b) =>
+      String(a.date).localeCompare(String(b.date)) ||
+      a.index-b.index
+    );
+
+  for (const tx of sorted) {
+    const symbol = String(tx.symbol || "").trim().toUpperCase();
+
+    if (!symbol) continue;
+
+    if (!assets[symbol]) {
+      assets[symbol] = {
+        symbol,
+        name:tx.name,
+        category:tx.category,
+        quantity:0,
+        cost:0
+      };
+    }
+
+    const asset = assets[symbol];
+    const gross = tx.quantity * tx.price;
+    const fees = Number(tx.fees || 0);
+
+    if (tx.type === "buy") {
+      asset.quantity += tx.quantity;
+      asset.cost += gross + fees;
+
+    } else if (tx.type === "sell") {
+      if (tx.quantity > asset.quantity + 0.000000001) {
+        return {
+          error:"A sale exceeds the available quantity for " + symbol
+        };
+      }
+
+      const averageCost = asset.quantity > 0
+        ? asset.cost / asset.quantity
+        : 0;
+
+      asset.cost -= averageCost * tx.quantity;
+      asset.quantity -= tx.quantity;
+
+      if (Math.abs(asset.quantity) < 0.000000001) {
+        asset.quantity = 0;
+        asset.cost = 0;
+      }
+    }
+  }
+
+  return {
+    assets:Object.values(assets).filter(a => a.quantity > 0)
+  };
+}
+
+function providerSymbol(asset) {
+  let symbol = asset.symbol.trim().toUpperCase();
+
+  if (
+    asset.category === "Gold" &&
+    (symbol === "GOLD" || symbol === "XAU")
+  ) return "XAU/USD";
+
+  if (
+    asset.category === "Silver" &&
+    (symbol === "SILVER" || symbol === "XAG")
+  ) return "XAG/USD";
+
+  if (
+    asset.category === "Crypto" &&
+    !symbol.includes("/")
+  ) return symbol + "/USD";
+
+  return symbol;
+}
+
+async function getPrice(asset) {
+  const symbol = providerSymbol(asset);
+
+  const response = await fetch(
+    "/api/market?symbol=" +
+    encodeURIComponent(symbol) +
+    "&range=1day&interval=1h",
+    {cache:"no-store"}
+  );
+
+  const data = await response.json();
+
+  if (
+    !response.ok ||
+    data.status === "error" ||
+    !Array.isArray(data.values) ||
+    !data.values.length
+  ) {
+    throw new Error(data.message || "Price unavailable");
+  }
+
+  const latest = [...data.values].sort((a,b) =>
+    String(b.datetime || "").localeCompare(
+      String(a.datetime || "")
+    )
+  )[0];
+
+  const price = Number(latest.close);
+
+  if (!Number.isFinite(price) || price <= 0) {
+    throw new Error("Invalid price");
+  }
+
+  return price;
+}
+
+function drawChart(holdings) {
+  const total = holdings.reduce(
+    (sum,a) => sum + a.marketValue,0
+  );
+
+  if (chart) {
+    chart.destroy();
+    chart = null;
+  }
+
+  const ctx = $("allocationChart").getContext("2d");
+
+  if (!holdings.length || total <= 0) {
+    $("assetLegend").innerHTML =
+      '<div class="empty">No priced holdings available yet.</div>';
+    return;
+  }
+
+  chart = new Chart(ctx,{
+    type:"doughnut",
+    data:{
+      labels:holdings.map(a => a.name + " (" + a.symbol + ")"),
+      datasets:[{
+        data:holdings.map(a => a.marketValue),
+        backgroundColor:holdings.map(
+          (a,i) => colors[i % colors.length]
+        ),
+        borderColor:"#101927",
+        borderWidth:3,
+        hoverOffset:8
+      }]
+    },
+    options:{
+      responsive:true,
+      maintainAspectRatio:false,
+      cutout:"66%",
+      plugins:{
+        legend:{display:false},
+        tooltip:{
+          callbacks:{
+            label(context) {
+              const value = context.raw;
+              const percentage = value / total * 100;
+
+              return " " + money(value) +
+                " · " + percentage.toFixed(2) + "%";
+            }
+          }
+        }
+      }
+    }
+  });
+
+  $("assetLegend").innerHTML = holdings.map((asset,i) => {
+    const percentage = asset.marketValue / total * 100;
+
+    return `
+      <div class="legend-item">
+        <div class="legend-dot"
+          style="background:${colors[i % colors.length]}"></div>
+        <div>
+          <div class="legend-name">${escapeHTML(asset.name)}</div>
+          <div class="legend-detail">
+            ${escapeHTML(asset.symbol)} · ${money(asset.marketValue)}
+          </div>
+        </div>
+        <div class="legend-percent">
+          ${percentage.toFixed(2)}%
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderCategories(holdings,total) {
+  const categories = {};
+
+  holdings.forEach(asset => {
+    const category = asset.category || "Other";
+
+    categories[category] =
+      (categories[category] || 0) + asset.marketValue;
+  });
+
+  const entries = Object.entries(categories)
+    .sort((a,b) => b[1]-a[1]);
+
+  if (!entries.length) {
+    $("categoryGrid").innerHTML =
+      '<div class="empty">No priced categories available.</div>';
+    return;
+  }
+
+  $("categoryGrid").innerHTML = entries.map(([name,value]) => {
+    const percentage = total > 0 ? value / total * 100 : 0;
+
+    return `
+      <div class="category-card">
+        <div class="category-name">${escapeHTML(name)}</div>
+        <div class="category-value">${money(value)}</div>
+        <div class="category-percent">
+          ${percentage.toFixed(2)}% of priced portfolio
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderTable(holdings,total) {
+  if (!holdings.length) {
+    $("assetRows").innerHTML =
+      '<tr><td colspan="3">No priced holdings available.</td></tr>';
+    return;
+  }
+
+  $("assetRows").innerHTML = holdings.map(asset => {
+    const percentage = asset.marketValue / total * 100;
+
+    return `
+      <tr>
+        <td>
+          <div class="asset-name">${escapeHTML(asset.name)}</div>
+          <div class="asset-symbol">
+            ${escapeHTML(asset.symbol)} · ${escapeHTML(asset.category)}
+          </div>
+        </td>
+        <td>${money(asset.marketValue)}</td>
+        <td>
+          <strong>${percentage.toFixed(2)}%</strong>
+          <div class="bar">
+            <div class="bar-fill"
+              style="width:${percentage}%;background:${asset.color}">
+            </div>
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join("");
+}
+
+function render(holdings,unpriced,totalOpen) {
+  const total = holdings.reduce(
+    (sum,a) => sum + a.marketValue,0
+  );
+
+  $("totalValue").textContent = money(total);
+  $("assetCount").textContent = totalOpen;
+  $("coverage").textContent =
+    totalOpen ? holdings.length + " / " + totalOpen : "0 / 0";
+
+  const warning = unpriced.length
+    ? "Prices unavailable for: " +
+      unpriced.map(a => a.symbol).join(", ") +
+      ". Percentages show priced holdings only until these prices load."
+    : "";
+
+  $("priceWarning").textContent = warning;
+
+  drawChart(holdings);
+  renderCategories(holdings,total);
+
+  holdings.forEach((asset,i) => {
+    asset.color = colors[i % colors.length];
+  });
+
+  renderTable(holdings,total);
+}
+
+async function refreshAllocation() {
+  if (isRefreshing) return;
+
+  const transactions = loadTransactions();
+
+  if (transactions === null) return;
+
+  const ledger = calculateLedger(transactions);
+
+  if (ledger.error) {
+    $("status").textContent = ledger.error;
+    return;
+  }
+
+  const assets = ledger.assets;
+
+  if (!assets.length) {
+    $("totalValue").textContent = money(0);
+    $("assetCount").textContent = "0";
+    $("coverage").textContent = "0 / 0";
+    $("priceWarning").textContent = "";
+    $("assetRows").innerHTML =
+      '<tr><td colspan="3">Add investments on your Portfolio page first.</td></tr>';
+    $("categoryGrid").innerHTML =
+      '<div class="empty">No holdings recorded yet.</div>';
+
+    if (chart) {
+      chart.destroy();
+      chart = null;
+    }
+
+    $("assetLegend").innerHTML =
+      '<div class="empty">Your allocation will appear here after you add investments.</div>';
+
+    $("status").textContent = "No open portfolio holdings found.";
+    return;
+  }
+
+  isRefreshing = true;
+  $("refreshBtn").disabled = true;
+  $("refreshBtn").textContent = "Refreshing...";
+
+  $("status").textContent =
+    "Getting current prices for " + assets.length + " assets...";
+
+  const priced = [];
+  const unpriced = [];
+
+  // Sequential requests help conserve free API credits.
+  for (const asset of assets) {
+    try {
+      const price = await getPrice(asset);
+
+      priced.push({
+        ...asset,
+        currentPrice:price,
+        marketValue:price * asset.quantity
+      });
+
+    } catch(error) {
+      console.warn("Price unavailable for " + asset.symbol,error);
+      unpriced.push(asset);
+    }
+  }
+
+  priced.sort((a,b) => b.marketValue-a.marketValue);
+
+  const total = priced.reduce(
+    (sum,a) => sum + a.marketValue,0
+  );
+
+  render(priced,unpriced,assets.length);
+
+  $("status").textContent =
+    "Allocation updated · " +
+    priced.length + " of " + assets.length +
+    " assets successfully priced · " +
+    new Date().toLocaleTimeString([],{
+      hour:"numeric",
+      minute:"2-digit"
+    });
+
+  $("refreshBtn").disabled = false;
+  $("refreshBtn").textContent = "↻ Refresh Allocation";
+  isRefreshing = false;
+}
+
+$("refreshBtn").addEventListener(
+  "click",refreshAllocation
+);
+
+// Automatically read the portfolio when this page opens.
+refreshAllocation();
+</script>
+</body>
+</html>
