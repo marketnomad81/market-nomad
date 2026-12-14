@@ -72,7 +72,35 @@ button,input{font:inherit}button{cursor:pointer}.shell{max-width:1440px;margin:a
 <button class="chart-type active" data-chart-type="line" type="button">Line</button>
 <button class="chart-type" data-chart-type="candlestick" type="button">Candles</button>
 <button id="expandChartBtn" type="button">⛶ Expand</button></div></div><div class="chartwrap"><canvas id="priceChart"></canvas></div><div class="panelhead"><div class="toolbar"><button class="indicator active" data-ind="ema">EMA</button><button class="indicator" data-ind="sma">SMA</button><button class="indicator" data-ind="rsi">RSI</button><button class="indicator" data-ind="volume">Volume</button></div><span class="muted" style="font-size:11px">Indicator controls are UI placeholders in this starter build</span></div></section>
-<div class="lower"><section class="panel"><div class="panelhead"><h2>MARKET SNAPSHOT</h2><span class="tag">WATCHLIST</span></div><div class="contentpad"><div id="snapshot" class="muted">Choose an asset to view its chart and quote.</div></div></section><section class="panel"><div class="panelhead"><h2>MARKET NOMAD NOTES</h2><span class="tag">PERSONAL</span></div><div class="contentpad"><textarea id="notes" placeholder="Track levels, catalysts, cycle notes, and ideas…" style="width:100%;height:105px;resize:vertical;background:#0b131e;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:11px"></textarea><div class="notice">Notes are saved in this browser on this device.</div></div></section></div>
+<div class="lower">
+  <section class="panel">
+    <div class="panelhead">
+      <h2>MARKET OVERVIEW</h2>
+      <span class="tag">PERFORMANCE</span>
+    </div>
+    <div class="contentpad">
+      <div class="metrics">
+        <div class="metric">
+          <div class="metriclabel">TIMEFRAME RETURN</div>
+          <div class="metricvalue" id="periodReturn">—</div>
+        </div>
+        <div class="metric">
+          <div class="metriclabel">DOLLAR CHANGE</div>
+          <div class="metricvalue" id="periodChange">—</div>
+        </div>
+        <div class="metric">
+          <div class="metriclabel">PERIOD HIGH</div>
+          <div class="metricvalue" id="periodHigh">—</div>
+        </div>
+        <div class="metric">
+          <div class="metriclabel">PERIOD LOW</div>
+          <div class="metricvalue" id="periodLow">—</div>
+        </div>
+      </div>
+      <div id="snapshot" style="display:none"></div>
+    </div>
+  </section>
+</div>
 </main></div><div class="foot">MARKET NOMAD · BEYOND THE NOISE · Personal research dashboard</div></div>
 <div class="modal" id="modal"><div class="dialog"><h3>Add to watchlist</h3><label class="muted" for="newSymbol">Ticker or provider symbol</label><input id="newSymbol" placeholder="e.g. TSLA or SOL/USD"><div class="actions"><button id="cancelAdd">Cancel</button><button class="primary" id="saveAdd">Add asset</button></div><div class="notice">Examples: BTC/USD, XAU/USD, NVDA.</div></div></div>
 <script>
