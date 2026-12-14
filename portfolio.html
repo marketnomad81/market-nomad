@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Market Nomad | My Portfolio</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #0b1020;
+  color: #f1f5f9;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 27px;
+}
+
+.subtitle {
+  color: #94a3b8;
+  margin-top: 7px;
+}
+
+nav a {
+  color: #38bdf8;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+  margin-bottom: 25px;
+}
+
+.card {
+  background: #151e32;
+  border: 1px solid #26344d;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.card p {
+  color: #94a3b8;
+  margin: 0 0 12px;
+}
+
+.card h2 {
+  margin: 0;
+  font-size: 25px;
+}
+
+.section-title {
+  margin: 28px 0 14px;
+}
+
+.empty {
+  text-align: center;
+  color: #94a3b8;
+  padding: 45px 15px;
+  background: #151e32;
+  border: 1px solid #26344d;
+  border-radius: 12px;
+}
+
+button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+@media(max-width: 600px) {
+  body {
+    padding: 14px;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div>
+    <h1>My Portfolio</h1>
+    <div class="subtitle">Track all your investments in one place.</div>
+  </div>
+
+  <nav>
+    <a href="/">← Market Dashboard</a>
+  </nav>
+</header>
+
+<div class="summary">
+  <div class="card">
+    <p>Total Portfolio Value</p>
+    <h2 id="portfolioValue">$0.00</h2>
+  </div>
+
+  <div class="card">
+    <p>Total Invested</p>
+    <h2 id="totalInvested">$0.00</h2>
+  </div>
+
+  <div class="card">
+    <p>Total Profit / Loss</p>
+    <h2 id="totalProfit">$0.00</h2>
+  </div>
+
+  <div class="card">
+    <p>Overall Return</p>
+    <h2 id="totalReturn">0.00%</h2>
+  </div>
+</div>
+
+<h2 class="section-title">My Holdings</h2>
+
+<div class="empty">
+  <h3>Your portfolio starts here.</h3>
+  <p>Next we'll add your crypto, stocks, gold, and silver.</p>
+</div>
+
+<h2 class="section-title">Recent Transactions</h2>
+
+<div class="empty">
+  <p>Your purchases and sales will appear here.</p>
+</div>
+
+</div>
+</body>
+</html>
