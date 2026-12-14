@@ -7,17 +7,35 @@
 <title>Market Nomad | Portfolio</title>
 
 <style>
-* { box-sizing: border-box; }
+:root {
+  --bg: #080d16;
+  --panel: #101927;
+  --panel2: #142033;
+  --line: #233249;
+  --text: #edf3fc;
+  --muted: #91a0b5;
+  --green: #25d69a;
+  --red: #ff647c;
+  --blue: #6aa9ff;
+  --gold: #e8bd63;
+}
+
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
   padding: 20px;
-  background: #0b1020;
-  color: #f1f5f9;
-  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, system-ui, -apple-system, sans-serif;
 }
 
-.container { max-width: 1100px; margin: auto; }
+.container {
+  max-width: 1500px;
+  margin: auto;
+}
 
 header {
   display: flex;
@@ -25,215 +43,496 @@ header {
   align-items: center;
   flex-wrap: wrap;
   gap: 15px;
-  margin-bottom: 28px;
+  padding: 8px 0 22px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--line);
 }
 
-h1 { margin: 0; font-size: 28px; }
-.subtitle { color: #94a3b8; margin-top: 7px; }
+.brand {
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+}
 
-a { color: #38bdf8; text-decoration: none; font-weight: bold; }
+.brand span {
+  color: var(--green);
+}
+
+.subtitle,
+.muted {
+  color: var(--muted);
+}
+
+.subtitle {
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+button,
+a.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #172337;
+  color: var(--text);
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+button:hover,
+a.button:hover {
+  filter: brightness(1.12);
+}
+
+button:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+
+.primary {
+  background: var(--green);
+  color: #06130f;
+  border-color: var(--green);
+}
+
+.danger {
+  color: var(--red);
+  border-color: #663344;
+  background: #281a27;
+}
 
 .summary {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 14px;
-  margin-bottom: 25px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+  margin-bottom: 15px;
 }
 
-.card, .panel, .holding-item {
-  background: #151e32;
-  border: 1px solid #26344d;
-  border-radius: 12px;
-  padding: 18px;
+.card,
+.panel,
+.holding-item {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 17px;
 }
 
-.card p { color: #94a3b8; margin: 0 0 10px; }
-.card h2 { margin: 0; font-size: 23px; }
-
-.section-title { margin: 28px 0 14px; }
-
-button {
-  background: #2563eb;
-  color: white;
-  border: 0;
-  border-radius: 8px;
-  padding: 11px 16px;
-  font-weight: bold;
-  cursor: pointer;
+.card-label {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 10px;
 }
 
-button:hover { background: #1d4ed8; }
+.card-value {
+  font-size: clamp(20px, 3vw, 27px);
+  font-weight: 850;
+  overflow-wrap: anywhere;
+}
 
-.secondary { background: #334155; }
-.secondary:hover { background: #475569; }
-.danger { background: #991b1b; }
-.danger:hover { background: #b91c1c; }
+.card-sub {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 7px;
+}
 
-.form-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 14px;
+.positive {
+  color: var(--green) !important;
+}
+
+.negative {
+  color: var(--red) !important;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
   margin: 18px 0;
 }
 
-.form-group { display: flex; flex-direction: column; gap: 7px; }
-
-label { color: #94a3b8; font-size: 13px; }
-
-input, select {
-  background: #0b1020;
-  color: white;
-  border: 1px solid #334155;
-  border-radius: 7px;
-  padding: 12px;
-  width: 100%;
-}
-
-.form-actions, .transaction-actions {
+.toolbar-actions {
   display: flex;
-  flex-wrap: wrap;
   gap: 9px;
-  margin-top: 14px;
+  flex-wrap: wrap;
 }
 
-.message { color: #fbbf24; margin-top: 12px; }
-.hidden { display: none !important; }
-
-.holding-item { margin-bottom: 10px; }
-.holding-item h3 { margin: 0 0 9px; }
-.holding-item p { color: #cbd5e1; margin: 6px 0; }
-
-.muted { color: #94a3b8; }
-
-.transaction-item {
-  border-bottom: 1px solid #26344d;
-  padding: 16px 0;
+.status {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 8px 0 18px;
+  min-height: 18px;
 }
 
-.transaction-item:last-child { border-bottom: 0; }
-.transaction-item p { color: #cbd5e1; margin: 7px 0; }
-.buy-label { color: #4ade80; }
-.sell-label { color: #f87171; }
+.section-title {
+  font-size: 17px;
+  margin: 26px 0 12px;
+}
+
+.holdings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.holding-item {
+  padding: 16px;
+}
+
+.holding-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.holding-name {
+  font-size: 16px;
+  font-weight: 850;
+}
+
+.holding-symbol {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.holding-value {
+  text-align: right;
+  font-size: 17px;
+  font-weight: 850;
+}
+
+.holding-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+}
+
+.metric-label {
+  font-size: 10px;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+
+.metric-value {
+  font-size: 12px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
 
 .empty {
   text-align: center;
-  color: #94a3b8;
-  padding: 30px 15px;
-  background: #151e32;
-  border: 1px solid #26344d;
-  border-radius: 12px;
+  color: var(--muted);
+  padding: 28px 14px;
+  background: var(--panel);
+  border: 1px dashed var(--line);
+  border-radius: 14px;
 }
 
-@media(max-width: 600px) {
-  body { padding: 14px; }
-  header { align-items: flex-start; }
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+  margin: 18px 0;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+input,
+select {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #0b1421;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+}
+
+input:focus,
+select:focus {
+  outline: 1px solid var(--green);
+  border-color: var(--green);
+}
+
+.form-actions,
+.transaction-actions {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-top: 13px;
+}
+
+.message {
+  color: var(--gold);
+  font-size: 12px;
+  margin-top: 12px;
+  min-height: 16px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.transaction-item {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.transaction-item:last-child {
+  border-bottom: 0;
+}
+
+.transaction-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.buy-label {
+  color: var(--green);
+}
+
+.sell-label {
+  color: var(--red);
+}
+
+.transaction-item p {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 6px 0;
+}
+
+.footer {
+  text-align: center;
+  padding: 28px 0 10px;
+}
+
+.footer a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 12px;
+}
+
+@media(max-width: 800px) {
+  .summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .holdings-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width: 480px) {
+  body {
+    padding: 13px;
+  }
+
+  .summary {
+    gap: 9px;
+  }
+
+  .card {
+    padding: 13px;
+  }
+
+  .card-value {
+    font-size: 20px;
+  }
+
+  .holding-metrics {
+    gap: 7px;
+  }
+
+  .metric-value {
+    font-size: 11px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 </style>
 </head>
 
 <body>
-<div class="container">
+<main class="container">
 
 <header>
   <div>
-    <h1>My Portfolio</h1>
-    <div class="subtitle">Track all your investments in one place.</div>
+    <div class="brand">MARKET <span>NOMAD</span></div>
+    <div class="subtitle">Your investments, all in one place.</div>
   </div>
-  <nav><a href="/">← Market Dashboard</a></nav>
+
+  <a class="button" href="/">← Market Dashboard</a>
 </header>
 
 <section class="summary">
+
   <div class="card">
-    <p>Market Value</p>
-    <h2>Pending prices</h2>
+    <div class="card-label">TOTAL PORTFOLIO RETURN</div>
+    <div class="card-value" id="portfolioReturn">—</div>
+    <div class="card-sub" id="returnCoverage">
+      Refresh prices to calculate performance
+    </div>
   </div>
+
   <div class="card">
-    <p>Current Cost Basis</p>
-    <h2 id="totalInvested">$0.00</h2>
+    <div class="card-label">MARKET VALUE</div>
+    <div class="card-value" id="marketValue">—</div>
+    <div class="card-sub">Current value of priced holdings</div>
   </div>
+
   <div class="card">
-    <p>Realized Profit / Loss</p>
-    <h2 id="realizedProfit">$0.00</h2>
+    <div class="card-label">COST BASIS</div>
+    <div class="card-value" id="totalInvested">$0.00</div>
+    <div class="card-sub">Remaining purchase cost of open holdings</div>
   </div>
+
   <div class="card">
-    <p>Number of Holdings</p>
-    <h2 id="holdingCount">0</h2>
+    <div class="card-label">UNREALIZED PROFIT / LOSS</div>
+    <div class="card-value" id="unrealizedProfit">—</div>
+    <div class="card-sub">Market value minus remaining cost basis</div>
   </div>
+
+  <div class="card">
+    <div class="card-label">REALIZED PROFIT / LOSS</div>
+    <div class="card-value" id="realizedProfit">$0.00</div>
+    <div class="card-sub">Profit or loss from completed sales</div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">NUMBER OF HOLDINGS</div>
+    <div class="card-value" id="holdingCount">0</div>
+    <div class="card-sub">Assets with an open balance</div>
+  </div>
+
 </section>
 
-<section class="panel">
-  <button id="toggleForm">+ Add Transaction</button>
-
-  <div id="formArea" class="hidden">
-    <h2 id="formHeading">Add Transaction</h2>
-    <p class="subtitle">Record an investment purchase or sale.</p>
-
-    <form id="investmentForm">
-      <div class="form-grid">
-
-        <div class="form-group">
-          <label for="transactionType">Transaction Type</label>
-          <select id="transactionType" required>
-            <option value="buy">Buy</option>
-            <option value="sell">Sell</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="assetCategory">Category</label>
-          <select id="assetCategory" required>
-            <option>Crypto</option>
-            <option>Stock</option>
-            <option>ETF</option>
-            <option>Gold</option>
-            <option>Silver</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="assetName">Asset Name</label>
-          <input id="assetName" placeholder="Bitcoin" required>
-        </div>
-
-        <div class="form-group">
-          <label for="assetSymbol">Ticker / Symbol</label>
-          <input id="assetSymbol" placeholder="BTC" required>
-        </div>
-
-        <div class="form-group">
-          <label for="assetQuantity">Quantity</label>
-          <input id="assetQuantity" type="number"
-            min="0.00000001" step="any" placeholder="0.50" required>
-        </div>
-
-        <div class="form-group">
-          <label for="assetPrice">Price Per Unit ($)</label>
-          <input id="assetPrice" type="number"
-            min="0.00000001" step="any" placeholder="95000" required>
-        </div>
-
-        <div class="form-group">
-          <label for="assetFees">Transaction Fees ($)</label>
-          <input id="assetFees" type="number"
-            min="0" step="any" value="0">
-        </div>
-
-        <div class="form-group">
-          <label for="transactionDate">Transaction Date</label>
-          <input id="transactionDate" type="date" required>
-        </div>
-
-      </div>
-
-      <div class="form-actions">
-        <button type="submit" id="saveButton">Save Transaction</button>
-        <button type="button" class="secondary" id="cancelEdit">
-          Cancel
-        </button>
-      </div>
-      <div id="formMessage" class="message" role="status"></div>
-    </form>
+<div class="toolbar">
+  <div class="toolbar-actions">
+    <button class="primary" id="toggleForm">＋ Add Transaction</button>
+    <button id="refreshPricesBtn">↻ Refresh Prices</button>
   </div>
+
+  <div class="muted" id="lastUpdated" style="font-size:11px">
+    Prices not loaded yet
+  </div>
+</div>
+
+<div id="priceStatus" class="status" role="status">
+  Prices load once when this page opens. Use Refresh Prices to update them again.
+</div>
+
+<section class="panel hidden" id="formArea">
+
+  <h2 id="formHeading" style="font-size:18px;margin:0">
+    Add Transaction
+  </h2>
+
+  <p class="subtitle">
+    Record an investment purchase or sale.
+    Existing transaction history is kept on this device.
+  </p>
+
+  <form id="investmentForm">
+
+    <div class="form-grid">
+
+      <div class="form-group">
+        <label for="transactionType">Transaction Type</label>
+        <select id="transactionType" required>
+          <option value="buy">Buy</option>
+          <option value="sell">Sell</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="assetCategory">Category</label>
+        <select id="assetCategory" required>
+          <option>Crypto</option>
+          <option>Stock</option>
+          <option>ETF</option>
+          <option>Gold</option>
+          <option>Silver</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="assetName">Asset Name</label>
+        <input id="assetName" placeholder="Bitcoin" required>
+      </div>
+
+      <div class="form-group">
+        <label for="assetSymbol">Ticker / Symbol</label>
+        <input id="assetSymbol" placeholder="BTC or BTC/USD" required>
+      </div>
+
+      <div class="form-group">
+        <label for="assetQuantity">Quantity</label>
+        <input id="assetQuantity" type="number"
+          min="0.00000001" step="any" placeholder="0.50" required>
+      </div>
+
+      <div class="form-group">
+        <label for="assetPrice">Price Per Unit ($)</label>
+        <input id="assetPrice" type="number"
+          min="0.00000001" step="any" placeholder="95000" required>
+      </div>
+
+      <div class="form-group">
+        <label for="assetFees">Transaction Fees ($)</label>
+        <input id="assetFees" type="number"
+          min="0" step="any" value="0">
+      </div>
+
+      <div class="form-group">
+        <label for="transactionDate">Transaction Date</label>
+        <input id="transactionDate" type="date" required>
+      </div>
+
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="primary" id="saveButton">
+        Save Transaction
+      </button>
+
+      <button type="button" id="cancelEdit">
+        Cancel
+      </button>
+    </div>
+
+    <div id="formMessage" class="message" role="status"></div>
+
+  </form>
 </section>
 
 <h2 class="section-title">My Holdings</h2>
@@ -242,22 +541,32 @@ input, select {
 </div>
 
 <h2 class="section-title">Transaction History</h2>
-<div id="transactionsList" class="empty">
-  No transactions recorded yet.
+<div class="panel" id="transactionsList">
+  <div class="empty">No transactions recorded yet.</div>
 </div>
 
-<div style="text-align:center;padding:25px;margin-top:25px">
+<div class="footer">
   <a href="/">← Back to Market Dashboard</a>
 </div>
 
-</div>
+</main>
 
 <script>
 const STORAGE_KEY = "mn-portfolio-transactions";
 
+const $ = id => document.getElementById(id);
+
+function makeId() {
+  return Date.now().toString(36) +
+    Math.random().toString(36).slice(2, 9);
+}
+
 function loadTransactions() {
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    const saved = JSON.parse(
+      localStorage.getItem(STORAGE_KEY) || "[]"
+    );
+
     if (!Array.isArray(saved)) return [];
 
     return saved.map(tx => ({
@@ -267,29 +576,36 @@ function loadTransactions() {
       quantity: Number(tx.quantity),
       price: Number(tx.price)
     }));
+
   } catch (error) {
-    alert("Your saved transaction data could not be read. Do not clear browser data. Please get help before making changes.");
+    alert(
+      "Saved portfolio data could not be read. " +
+      "Do not clear browser data; get help before making changes."
+    );
     return [];
   }
 }
 
 let transactions = loadTransactions();
 let editingId = null;
-
-function makeId() {
-  return Date.now().toString(36) +
-    Math.random().toString(36).slice(2, 9);
-}
+let priceBySymbol = {};
+let isRefreshing = false;
 
 function saveTransactions() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(transactions));
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify(transactions)
+  );
 }
 
 function money(value) {
+  if (!Number.isFinite(Number(value))) return "—";
+
   return new Intl.NumberFormat("en-US", {
     style: "currency",
-    currency: "USD"
-  }).format(value || 0);
+    currency: "USD",
+    maximumFractionDigits: 2
+  }).format(Number(value));
 }
 
 function quantityFormat(value) {
@@ -311,25 +627,35 @@ function escapeHTML(value) {
 function localDate() {
   const date = new Date();
   const offset = date.getTimezoneOffset();
+
   return new Date(date.getTime() - offset * 60000)
-    .toISOString().slice(0, 10);
+    .toISOString()
+    .slice(0, 10);
 }
 
-// Replays transactions in date order and calculates average-cost basis.
+// Replays all buys and sells using average-cost accounting.
 function calculateLedger(list) {
   const assets = {};
   let realizedProfit = 0;
 
   const sorted = list
-    .map((tx, index) => ({ ...tx, originalIndex: index }))
+    .map((tx, index) => ({
+      ...tx,
+      originalIndex: index
+    }))
     .sort((a, b) =>
       a.date.localeCompare(b.date) ||
       a.originalIndex - b.originalIndex
     );
 
   for (const tx of sorted) {
-    const key = String(tx.symbol).trim().toUpperCase();
-    if (!key) return { error: "A transaction has no symbol." };
+    const key = String(tx.symbol || "")
+      .trim()
+      .toUpperCase();
+
+    if (!key) {
+      return { error: "A transaction has no symbol." };
+    }
 
     if (!assets[key]) {
       assets[key] = {
@@ -349,17 +675,21 @@ function calculateLedger(list) {
     if (tx.type === "buy") {
       asset.quantity += tx.quantity;
       asset.cost += gross + fees;
+
     } else {
       if (tx.quantity > asset.quantity + 0.000000001) {
         return {
-          error: "The sale of " + key +
+          error:
+            "The sale of " + key +
             " on " + tx.date +
             " is larger than the holdings available on that date."
         };
       }
 
       if (fees > gross) {
-        return { error: "A sale fee cannot exceed the sale value." };
+        return {
+          error: "A sale fee cannot exceed the sale value."
+        };
       }
 
       const averageCost = asset.quantity > 0
@@ -382,47 +712,60 @@ function calculateLedger(list) {
   }
 
   return {
-    assets: Object.values(assets).filter(a => a.quantity > 0),
+    assets: Object.values(assets).filter(
+      asset => asset.quantity > 0
+    ),
     realizedProfit
   };
 }
 
+function colorValue(element, value) {
+  element.classList.toggle("positive", value >= 0);
+  element.classList.toggle("negative", value < 0);
+}
+
 function showMessage(message) {
-  document.getElementById("formMessage").textContent = message;
+  $("formMessage").textContent = message;
 }
 
 function resetForm() {
   editingId = null;
-  document.getElementById("investmentForm").reset();
-  document.getElementById("transactionDate").value = localDate();
-  document.getElementById("assetFees").value = "0";
-  document.getElementById("formHeading").textContent = "Add Transaction";
-  document.getElementById("saveButton").textContent = "Save Transaction";
+
+  $("investmentForm").reset();
+  $("transactionDate").value = localDate();
+  $("assetFees").value = "0";
+
+  $("formHeading").textContent = "Add Transaction";
+  $("saveButton").textContent = "Save Transaction";
+
   showMessage("");
 }
 
 function openForm(tx) {
-  document.getElementById("formArea").classList.remove("hidden");
+  $("formArea").classList.remove("hidden");
 
   if (tx) {
     editingId = tx.id;
-    document.getElementById("formHeading").textContent = "Edit Transaction";
-    document.getElementById("saveButton").textContent = "Update Transaction";
 
-    document.getElementById("transactionType").value = tx.type;
-    document.getElementById("assetCategory").value = tx.category;
-    document.getElementById("assetName").value = tx.name;
-    document.getElementById("assetSymbol").value = tx.symbol;
-    document.getElementById("assetQuantity").value = tx.quantity;
-    document.getElementById("assetPrice").value = tx.price;
-    document.getElementById("assetFees").value = tx.fees || 0;
-    document.getElementById("transactionDate").value = tx.date;
+    $("formHeading").textContent = "Edit Transaction";
+    $("saveButton").textContent = "Update Transaction";
+
+    $("transactionType").value = tx.type;
+    $("assetCategory").value = tx.category;
+    $("assetName").value = tx.name;
+    $("assetSymbol").value = tx.symbol;
+    $("assetQuantity").value = tx.quantity;
+    $("assetPrice").value = tx.price;
+    $("assetFees").value = tx.fees || 0;
+    $("transactionDate").value = tx.date;
+
   } else {
     resetForm();
   }
 
   showMessage("");
-  document.getElementById("formArea").scrollIntoView({
+
+  $("formArea").scrollIntoView({
     behavior: "smooth",
     block: "start"
   });
@@ -432,74 +775,398 @@ function renderPortfolio() {
   const result = calculateLedger(transactions);
 
   if (result.error) {
-    document.getElementById("formMessage").textContent = result.error;
+    showMessage(result.error);
     return;
   }
 
   const holdings = result.assets;
-  const totalCost = holdings.reduce((sum, a) => sum + a.cost, 0);
 
-  document.getElementById("totalInvested").textContent = money(totalCost);
-  document.getElementById("realizedProfit").textContent =
-    money(result.realizedProfit);
-  document.getElementById("holdingCount").textContent = holdings.length;
+  const totalCost = holdings.reduce(
+    (sum, asset) => sum + asset.cost,
+    0
+  );
 
-  document.getElementById("realizedProfit").style.color =
-    result.realizedProfit >= 0 ? "#4ade80" : "#f87171";
+  $("totalInvested").textContent = money(totalCost);
+  $("realizedProfit").textContent = money(result.realizedProfit);
+  $("holdingCount").textContent = holdings.length;
 
-  const holdingsList = document.getElementById("holdingsList");
+  colorValue($("realizedProfit"), result.realizedProfit);
+
+  let pricedValue = 0;
+  let pricedCost = 0;
+  let pricedCount = 0;
+
+  holdings.forEach(asset => {
+    const price = priceBySymbol[asset.symbol];
+
+    if (Number.isFinite(price)) {
+      pricedValue += price * asset.quantity;
+      pricedCost += asset.cost;
+      pricedCount++;
+    }
+  });
+
+  const unrealized = pricedValue - pricedCost;
+  const complete = holdings.length > 0 &&
+    pricedCount === holdings.length;
+
+  if (!holdings.length) {
+    $("marketValue").textContent = money(0);
+    $("unrealizedProfit").textContent = money(0);
+    $("portfolioReturn").textContent = "0.00%";
+
+    $("returnCoverage").textContent =
+      "Add holdings to begin tracking";
+
+    colorValue($("portfolioReturn"), 0);
+    colorValue($("unrealizedProfit"), 0);
+
+  } else if (pricedCount > 0) {
+    $("marketValue").textContent = money(pricedValue);
+    $("unrealizedProfit").textContent = money(unrealized);
+
+    colorValue($("unrealizedProfit"), unrealized);
+
+    const percentage = pricedCost > 0
+      ? (unrealized / pricedCost) * 100
+      : 0;
+
+    $("portfolioReturn").textContent =
+      (percentage > 0 ? "+" : "") +
+      percentage.toFixed(2) + "%";
+
+    colorValue($("portfolioReturn"), percentage);
+
+    $("returnCoverage").textContent = complete
+      ? "Across all " + pricedCount + " holdings"
+      : "Partial prices — " + pricedCount +
+        " of " + holdings.length +
+        " holdings; return uses priced holdings";
+
+  } else {
+    $("marketValue").textContent = "—";
+    $("unrealizedProfit").textContent = "—";
+    $("portfolioReturn").textContent = "—";
+
+    $("returnCoverage").textContent =
+      "No current prices available yet";
+
+    $("portfolioReturn").classList.remove(
+      "positive", "negative"
+    );
+
+    $("unrealizedProfit").classList.remove(
+      "positive", "negative"
+    );
+  }
+
+  const holdingsList = $("holdingsList");
 
   if (!holdings.length) {
     holdingsList.className = "empty";
-    holdingsList.textContent = "Your investments will appear here.";
+    holdingsList.textContent =
+      "Your investments will appear here.";
+
   } else {
-    holdingsList.className = "";
-    holdingsList.innerHTML = holdings.map(asset => `
-      <div class="holding-item">
-        <h3>${escapeHTML(asset.name)} (${escapeHTML(asset.symbol)})</h3>
-        <p>${escapeHTML(asset.category)}</p>
-        <p>Quantity: ${quantityFormat(asset.quantity)}</p>
-        <p>Average Cost: ${money(asset.cost / asset.quantity)}</p>
-        <p>Remaining Cost Basis: ${money(asset.cost)}</p>
-        <p>Realized P/L: ${money(asset.realizedProfit)}</p>
-      </div>
-    `).join("");
+    holdingsList.className = "holdings-grid";
+
+    holdingsList.innerHTML = holdings.map(asset => {
+      const price = priceBySymbol[asset.symbol];
+      const hasPrice = Number.isFinite(price);
+
+      const marketValue = hasPrice
+        ? price * asset.quantity
+        : null;
+
+      const profit = hasPrice
+        ? marketValue - asset.cost
+        : null;
+
+      const percentage = hasPrice && asset.cost > 0
+        ? (profit / asset.cost) * 100
+        : null;
+
+      return `
+        <article class="holding-item">
+
+          <div class="holding-top">
+            <div>
+              <div class="holding-name">
+                ${escapeHTML(asset.name)}
+              </div>
+
+              <div class="holding-symbol">
+                ${escapeHTML(asset.symbol)}
+                · ${escapeHTML(asset.category)}
+              </div>
+            </div>
+
+            <div class="holding-value">
+              ${hasPrice ? money(marketValue) : "Price pending"}
+
+              <div class="card-sub ${
+                hasPrice
+                  ? (profit >= 0 ? "positive" : "negative")
+                  : ""
+              }">
+                ${
+                  hasPrice
+                    ? (profit >= 0 ? "+" : "") +
+                      percentage.toFixed(2) + "%"
+                    : "Not priced"
+                }
+              </div>
+            </div>
+          </div>
+
+          <div class="holding-metrics">
+
+            <div>
+              <div class="metric-label">QUANTITY</div>
+              <div class="metric-value">
+                ${quantityFormat(asset.quantity)}
+              </div>
+            </div>
+
+            <div>
+              <div class="metric-label">CURRENT PRICE</div>
+              <div class="metric-value">
+                ${hasPrice ? money(price) : "—"}
+              </div>
+            </div>
+
+            <div>
+              <div class="metric-label">AVERAGE COST</div>
+              <div class="metric-value">
+                ${money(asset.cost / asset.quantity)}
+              </div>
+            </div>
+
+            <div>
+              <div class="metric-label">COST BASIS</div>
+              <div class="metric-value">
+                ${money(asset.cost)}
+              </div>
+            </div>
+
+            <div>
+              <div class="metric-label">MARKET VALUE</div>
+              <div class="metric-value">
+                ${hasPrice ? money(marketValue) : "—"}
+              </div>
+            </div>
+
+            <div>
+              <div class="metric-label">UNREALIZED P/L</div>
+              <div class="metric-value ${
+                hasPrice
+                  ? (profit >= 0 ? "positive" : "negative")
+                  : ""
+              }">
+                ${hasPrice ? money(profit) : "—"}
+              </div>
+            </div>
+
+          </div>
+
+          <div class="card-sub">
+            Realized P/L from this asset:
+            ${money(asset.realizedProfit)}
+          </div>
+
+        </article>
+      `;
+    }).join("");
   }
 
-  const list = document.getElementById("transactionsList");
+  const list = $("transactionsList");
 
   if (!transactions.length) {
-    list.className = "empty";
-    list.textContent = "No transactions recorded yet.";
+    list.innerHTML =
+      '<div class="empty">No transactions recorded yet.</div>';
     return;
   }
 
-  list.className = "";
   list.innerHTML = [...transactions].reverse().map(tx => `
     <div class="transaction-item">
-      <strong class="${tx.type === "buy" ? "buy-label" : "sell-label"}">
-        ${tx.type.toUpperCase()}
-      </strong>
-      — ${escapeHTML(tx.name)} (${escapeHTML(tx.symbol)})
-      <p>${quantityFormat(tx.quantity)} units × ${money(tx.price)}</p>
-      <p>Fees: ${money(tx.fees || 0)}</p>
-      <p>Date: ${escapeHTML(tx.date)}</p>
+
+      <div class="transaction-head">
+        <strong class="${
+          tx.type === "buy" ? "buy-label" : "sell-label"
+        }">
+          ${tx.type.toUpperCase()} ·
+          ${escapeHTML(tx.name)}
+          (${escapeHTML(tx.symbol)})
+        </strong>
+
+        <span class="muted" style="font-size:11px">
+          ${escapeHTML(tx.date)}
+        </span>
+      </div>
+
+      <p>
+        ${quantityFormat(tx.quantity)} units ×
+        ${money(tx.price)}
+        · Fees: ${money(tx.fees || 0)}
+      </p>
+
       <div class="transaction-actions">
-        <button type="button" class="secondary"
-          data-action="edit" data-id="${escapeHTML(tx.id)}">
+
+        <button type="button"
+          data-action="edit"
+          data-id="${escapeHTML(tx.id)}">
           Edit
         </button>
-        <button type="button" class="danger"
-          data-action="delete" data-id="${escapeHTML(tx.id)}">
+
+        <button type="button"
+          class="danger"
+          data-action="delete"
+          data-id="${escapeHTML(tx.id)}">
           Delete
         </button>
+
       </div>
     </div>
   `).join("");
 }
 
-document.getElementById("toggleForm").addEventListener("click", () => {
-  const area = document.getElementById("formArea");
+// Convert common symbols to the format expected by the API.
+function providerSymbol(asset) {
+  let symbol = asset.symbol.trim().toUpperCase();
+
+  if (
+    asset.category === "Gold" &&
+    (symbol === "GOLD" || symbol === "XAU")
+  ) {
+    return "XAU/USD";
+  }
+
+  if (
+    asset.category === "Silver" &&
+    (symbol === "SILVER" || symbol === "XAG")
+  ) {
+    return "XAG/USD";
+  }
+
+  if (
+    asset.category === "Crypto" &&
+    !symbol.includes("/")
+  ) {
+    return symbol + "/USD";
+  }
+
+  return symbol;
+}
+
+// Requests prices only when the page opens or Refresh is pressed.
+async function refreshPrices() {
+  if (isRefreshing) return;
+
+  const ledger = calculateLedger(transactions);
+
+  if (ledger.error) {
+    $("priceStatus").textContent = ledger.error;
+    return;
+  }
+
+  const assets = ledger.assets;
+
+  if (!assets.length) {
+    $("priceStatus").textContent =
+      "Add a transaction before refreshing prices.";
+
+    renderPortfolio();
+    return;
+  }
+
+  isRefreshing = true;
+
+  const button = $("refreshPricesBtn");
+
+  button.disabled = true;
+  button.textContent = "Refreshing…";
+
+  $("priceStatus").textContent =
+    "Loading current prices for " +
+    assets.length + " holdings…";
+
+  let successes = 0;
+  const nextPrices = {};
+
+  // Sequential requests help avoid unnecessary API bursts.
+  for (const asset of assets) {
+    try {
+      const symbol = providerSymbol(asset);
+
+      const response = await fetch(
+        `/api/market?symbol=${encodeURIComponent(symbol)}&range=1day&interval=1h`,
+        { cache: "no-store" }
+      );
+
+      const data = await response.json();
+
+      if (
+        !response.ok ||
+        data.status === "error" ||
+        !Array.isArray(data.values) ||
+        !data.values.length
+      ) {
+        throw new Error(
+          data.message || data.code || "No price data"
+        );
+      }
+
+      const latest = [...data.values].sort((a, b) =>
+        String(b.datetime || "").localeCompare(
+          String(a.datetime || "")
+        )
+      )[0];
+
+      const price = Number(latest.close);
+
+      if (!Number.isFinite(price) || price <= 0) {
+        throw new Error("Invalid price");
+      }
+
+      nextPrices[asset.symbol] = price;
+      successes++;
+
+    } catch (error) {
+      console.warn(
+        "Price unavailable for " + asset.symbol,
+        error
+      );
+    }
+  }
+
+  priceBySymbol = nextPrices;
+
+  renderPortfolio();
+
+  $("priceStatus").textContent =
+    successes === assets.length
+      ? "Prices updated for all " + assets.length + " holdings."
+      : "Partial prices — " + successes + " of " +
+        assets.length +
+        " holdings updated. Unsupported symbols are not counted as $0.";
+
+  $("lastUpdated").textContent = successes
+    ? "Updated " + new Date().toLocaleTimeString([], {
+        hour: "numeric",
+        minute: "2-digit"
+      })
+    : "Price update unavailable";
+
+  button.disabled = false;
+  button.textContent = "↻ Refresh Prices";
+
+  isRefreshing = false;
+}
+
+// Add Transaction button.
+$("toggleForm").addEventListener("click", () => {
+  const area = $("formArea");
+
   if (area.classList.contains("hidden")) {
     openForm(null);
   } else {
@@ -508,41 +1175,55 @@ document.getElementById("toggleForm").addEventListener("click", () => {
   }
 });
 
-document.getElementById("cancelEdit").addEventListener("click", () => {
-  document.getElementById("formArea").classList.add("hidden");
+// Cancel button.
+$("cancelEdit").addEventListener("click", () => {
+  $("formArea").classList.add("hidden");
   resetForm();
 });
 
-document.getElementById("investmentForm").addEventListener("submit", event => {
+// Save or update transaction.
+$("investmentForm").addEventListener("submit", event => {
   event.preventDefault();
 
   const tx = {
     id: editingId || makeId(),
-    type: document.getElementById("transactionType").value,
-    category: document.getElementById("assetCategory").value,
-    name: document.getElementById("assetName").value.trim(),
-    symbol: document.getElementById("assetSymbol").value.trim().toUpperCase(),
-    quantity: Number(document.getElementById("assetQuantity").value),
-    price: Number(document.getElementById("assetPrice").value),
-    fees: Number(document.getElementById("assetFees").value || 0),
-    date: document.getElementById("transactionDate").value
+    type: $("transactionType").value,
+    category: $("assetCategory").value,
+    name: $("assetName").value.trim(),
+    symbol: $("assetSymbol").value.trim().toUpperCase(),
+    quantity: Number($("assetQuantity").value),
+    price: Number($("assetPrice").value),
+    fees: Number($("assetFees").value || 0),
+    date: $("transactionDate").value
   };
 
-  if (!tx.name || !tx.symbol || !tx.date ||
-      !Number.isFinite(tx.quantity) || tx.quantity <= 0 ||
-      !Number.isFinite(tx.price) || tx.price <= 0 ||
-      !Number.isFinite(tx.fees) || tx.fees < 0) {
+  if (
+    !tx.name ||
+    !tx.symbol ||
+    !tx.date ||
+    !Number.isFinite(tx.quantity) ||
+    tx.quantity <= 0 ||
+    !Number.isFinite(tx.price) ||
+    tx.price <= 0 ||
+    !Number.isFinite(tx.fees) ||
+    tx.fees < 0
+  ) {
     showMessage("Please enter valid transaction details.");
     return;
   }
 
-  if (tx.fees > tx.quantity * tx.price && tx.type === "sell") {
+  if (
+    tx.type === "sell" &&
+    tx.fees > tx.quantity * tx.price
+  ) {
     showMessage("Sale fees cannot exceed the sale amount.");
     return;
   }
 
   const candidate = editingId
-    ? transactions.map(old => old.id === editingId ? tx : old)
+    ? transactions.map(old =>
+        old.id === editingId ? tx : old
+      )
     : [...transactions, tx];
 
   const result = calculateLedger(candidate);
@@ -553,17 +1234,28 @@ document.getElementById("investmentForm").addEventListener("submit", event => {
   }
 
   transactions = candidate;
+
   saveTransactions();
-  document.getElementById("formArea").classList.add("hidden");
+
+  $("formArea").classList.add("hidden");
+
   resetForm();
   renderPortfolio();
+
+  $("priceStatus").textContent =
+    "Transaction saved. Refresh prices to update portfolio performance.";
 });
 
-document.getElementById("transactionsList").addEventListener("click", event => {
+// Edit and delete transaction buttons.
+$("transactionsList").addEventListener("click", event => {
   const button = event.target.closest("button[data-action]");
+
   if (!button) return;
 
-  const tx = transactions.find(item => item.id === button.dataset.id);
+  const tx = transactions.find(
+    item => item.id === button.dataset.id
+  );
+
   if (!tx) return;
 
   if (button.dataset.action === "edit") {
@@ -571,11 +1263,16 @@ document.getElementById("transactionsList").addEventListener("click", event => {
   }
 
   if (button.dataset.action === "delete") {
-    if (!confirm("Delete this transaction? This will recalculate your holdings and profit/loss.")) {
+    if (!confirm(
+      "Delete this transaction? This will recalculate your holdings and profit/loss."
+    )) {
       return;
     }
 
-    const candidate = transactions.filter(item => item.id !== tx.id);
+    const candidate = transactions.filter(
+      item => item.id !== tx.id
+    );
+
     const result = calculateLedger(candidate);
 
     if (result.error) {
@@ -584,15 +1281,32 @@ document.getElementById("transactionsList").addEventListener("click", event => {
     }
 
     transactions = candidate;
+
     saveTransactions();
     renderPortfolio();
+
+    $("priceStatus").textContent =
+      "Transaction deleted. Refresh prices to update portfolio performance.";
   }
 });
 
-// Keep the same local storage key used by the previous portfolio page.
+// Manual price refresh.
+$("refreshPricesBtn").addEventListener(
+  "click",
+  refreshPrices
+);
+
+// Keep the existing transaction storage key and records.
 saveTransactions();
-document.getElementById("transactionDate").value = localDate();
+
+$("transactionDate").value = localDate();
+
 renderPortfolio();
+
+// Initial price load when the portfolio page opens.
+if (transactions.length) {
+  refreshPrices();
+}
 </script>
 
 </body>
