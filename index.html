@@ -339,45 +339,33 @@ function filterRange(points){
   // Keep the nearest available candle if the chosen interval is longer than the range.
   return filtered.length ? filtered : [points[points.length-1]];
 }
-function movingAverage(points,period,exponential=false){
-  const result=[];
-  if(!points.length) return result;
-  let average=0;
-  const multiplier=2/(period+1);
-  points.forEach((p,i)=>{
-    if(i<period-1){
-      average+=p.c;
-      if(i===period-2) average/=period;
-      return;
-    }
-    if(i===period-1 && !exponential){
-      average=(average+p.c)/period;
-    }else if(i===period-1 && exponential){
-      average=(average+p.c)/period;
-    }else if(exponential){
-      average=(p.c-average)*multiplier+average;
-    }else{
-      const prior=points.slice(i-period+1,i+1).reduce((sum,item)=>sum+item.c,0);
-      average=prior/period;
-    }
-    result.push({x:p.x,y:average});
-  });
-  return result;
-}
+
 function destroyChart(){
   if(chart){chart.destroy();chart=null;}
 }
+
 function drawChart(points){
   destroyChart();
+
   const ctx=$("market-chart").getContext("2d");
   const isCandles=chartStyle==="candles";
+
   const datasets=[];
+
   if(isCandles){
     datasets.push({
       label:selected.short,
       data:points,
-      color:{up:"#25d69a",down:"#ff647c",unchanged:"#91a0b5"},
-      borderColor:{up:"#25d69a",down:"#ff647c",unchanged:"#91a0b5"}
+      color:{
+        up:"#25d69a",
+        down:"#ff647c",
+        unchanged:"#91a0b5"
+      },
+      borderColor:{
+        up:"#25d69a",
+        down:"#ff647c",
+        unchanged:"#91a0b5"
+      }
     });
   }else{
     datasets.push({
@@ -390,38 +378,64 @@ function drawChart(points){
       tension:.18,
       fill:true
     });
-    const sma=movingAverage(points,20,false);
-    const ema=movingAverage(points,20,true);
-    if(sma.length) datasets.push({label:"SMA 20",data:sma,borderColor:"#e8bd63",borderWidth:1.4,pointRadius:0,tension:.1});
-    if(ema.length) datasets.push({label:"EMA 20",data:ema,borderColor:"#6aa9ff",borderWidth:1.4,pointRadius:0,tension:.1});
   }
+
   chart=new Chart(ctx,{
     type:isCandles?"candlestick":"line",
     data:{datasets},
     options:{
-      responsive:true,maintainAspectRatio:false,animation:false,
+      responsive:true,
+      maintainAspectRatio:false,
+      animation:false,
       parsing:false,
       interaction:{mode:"index",intersect:false},
       plugins:{
-        legend:{display:!isCandles,labels:{color:"#aebbd0",boxWidth:18,font:{size:10}}},
-        tooltip:{callbacks:{
-          label(context){
-            if(isCandles){
-              const p=context.raw;
-              return [`Open: ${money(p.o)}`,`High: ${money(p.h)}`,`Low: ${money(p.l)}`,`Close: ${money(p.c)}`];
+        legend:{display:false},
+        tooltip:{
+          callbacks:{
+            label(context){
+              if(isCandles){
+                const p=context.raw;
+                return [
+                  `Open: ${money(p.o)}`,
+                  `High: ${money(p.h)}`,
+                  `Low: ${money(p.l)}`,
+                  `Close: ${money(p.c)}`
+                ];
+              }
+              return context.dataset.label+": "+money(context.parsed.y);
             }
-            return context.dataset.label+": "+money(context.parsed.y);
           }
-        }},
-        zoom:{pan:{enabled:true,mode:"x"},zoom:{wheel:{enabled:true},pinch:{enabled:true},mode:"x"}}
+        },
+        zoom:{
+          pan:{enabled:true,mode:"x"},
+          zoom:{
+            wheel:{enabled:true},
+            pinch:{enabled:true},
+            mode:"x"
+          }
+        }
       },
       scales:{
-        x:{type:"time",time:{tooltipFormat:"MMM dd, yyyy HH:mm"},ticks:{color:"#91a0b5",maxTicksLimit:8},grid:{color:"rgba(145,160,181,.08)"}},
-        y:{position:"right",ticks:{color:"#91a0b5",callback:value=>compactMoney(value)},grid:{color:"rgba(145,160,181,.08)"}}
+        x:{
+          type:"time",
+          time:{tooltipFormat:"MMM dd, yyyy HH:mm"},
+          ticks:{color:"#91a0b5",maxTicksLimit:8},
+          grid:{color:"rgba(145,160,181,.08)"}
+        },
+        y:{
+          position:"right",
+          ticks:{
+            color:"#91a0b5",
+            callback:value=>compactMoney(value)
+          },
+          grid:{color:"rgba(145,160,181,.08)"}
+        }
       }
     }
   });
 }
+
 function updateOverview(points){
   if(!points.length) return;
   const first=points[0].c;
