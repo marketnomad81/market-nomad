@@ -16,295 +16,116 @@
 
 <style>
 :root{
-  --bg:#080d16;
-  --panel:#101927;
-  --panel2:#142033;
-  --line:#233249;
-  --text:#edf3fc;
-  --muted:#91a0b5;
-  --green:#25d69a;
-  --red:#ff647c;
-  --blue:#6aa9ff;
+  --bg:#080d16;--panel:#101927;--panel2:#142033;
+  --line:#233249;--text:#edf3fc;--muted:#91a0b5;
+  --green:#25d69a;--red:#ff647c;--blue:#6aa9ff;
   --gold:#e8bd63;
 }
 *{box-sizing:border-box}
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 button,input,select{font:inherit}
 button{cursor:pointer}
-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  padding:16px 22px;
-  border-bottom:1px solid var(--line);
-  background:#0c1421;
-  position:sticky;
-  top:0;
-  z-index:5;
-}
-.brand{
-  font-size:19px;
-  font-weight:850;
-  letter-spacing:1.7px;
-  white-space:nowrap;
-}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid var(--line);background:#0c1421;position:sticky;top:0;z-index:5}
+.brand{font-size:19px;font-weight:850;letter-spacing:1.7px;white-space:nowrap}
 .brand span{color:var(--green)}
 .top-actions{display:flex;gap:8px;flex-wrap:wrap}
-.nav-link,.primary,.secondary,.control,.range-btn,.interval-btn{
-  border-radius:9px;
-  padding:9px 12px;
-  font-weight:700;
-  text-decoration:none;
-}
-.nav-link,.secondary,.control,.range-btn,.interval-btn{
-  background:#172337;
-  color:var(--text);
-  border:1px solid var(--line);
-}
-.primary{
-  background:var(--green);
-  color:#06130f;
-  border:0;
-}
-button.active{
-  background:#174c42;
-  border-color:var(--green);
-  color:#baffdf;
-}
+.nav-link,.primary,.secondary,.control,.range-btn,.interval-btn{border-radius:9px;padding:9px 12px;font-weight:700;text-decoration:none}
+.nav-link,.secondary,.control,.range-btn,.interval-btn{background:#172337;color:var(--text);border:1px solid var(--line)}
+.primary{background:var(--green);color:#06130f;border:0}
+button.active{background:#174c42;border-color:var(--green);color:#baffdf}
 button:disabled{opacity:.5;cursor:not-allowed}
 main{max-width:1500px;margin:auto;padding:22px}
-.layout{
-  display:grid;
-  grid-template-columns:280px minmax(0,1fr);
-  gap:18px;
-}
-.panel{
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:15px;
-  padding:17px;
-  min-width:0;
-}
-.panel-title{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  margin-bottom:14px;
-}
+.layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0}
+.panel-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
 h2{font-size:15px;margin:0;font-weight:800}
 h3{font-size:12px;color:var(--muted);margin:0 0 9px}
 .muted,.small{color:var(--muted)}
 .small{font-size:11px}
 .watchlist{display:flex;flex-direction:column;gap:7px}
-.asset-row{
-  display:flex;
-  align-items:center;
-  gap:5px;
-  border:1px solid transparent;
-  border-radius:10px;
-  background:#121e2e;
-  padding:5px;
-}
-.asset-row.selected{
-  border-color:var(--green);
-  background:#153129;
-}
-.asset-select{
-  display:flex;
-  flex:1;
-  min-width:0;
-  align-items:center;
-  justify-content:space-between;
-  gap:7px;
-  padding:6px 4px;
-  color:var(--text);
-  border:0;
-  background:transparent;
-  text-align:left;
-}
+.asset-row{display:flex;align-items:center;gap:5px;border:1px solid transparent;border-radius:10px;background:#121e2e;padding:5px}
+.asset-row.selected{border-color:var(--green);background:#153129}
+.asset-select{display:flex;flex:1;min-width:0;align-items:center;justify-content:space-between;gap:7px;padding:6px 4px;color:var(--text);border:0;background:transparent;text-align:left}
 .asset-info{display:flex;flex-direction:column;gap:3px;min-width:0}
 .asset-symbol{font-size:13px;font-weight:850}
-.asset-name{
-  font-size:11px;
-  color:var(--muted);
-  overflow:hidden;
-  text-overflow:ellipsis;
-  white-space:nowrap;
-}
-.asset-right{
-  display:flex;
-  flex-direction:column;
-  align-items:flex-end;
-  gap:3px;
-  white-space:nowrap;
-}
+.asset-name{font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.asset-right{display:flex;flex-direction:column;align-items:flex-end;gap:3px;white-space:nowrap}
 .asset-price{font-size:12px;font-weight:750}
 .asset-updated{font-size:9px;color:var(--muted)}
-.remove-asset{
-  border:0;
-  background:transparent;
-  color:#8190a5;
-  font-size:18px;
-  padding:5px;
-}
+.remove-asset{border:0;background:transparent;color:#8190a5;font-size:18px;padding:5px}
 .remove-asset:hover{color:var(--red)}
 .add-row{display:flex;gap:7px;margin-top:12px}
-.add-row input{
-  min-width:0;
-  width:100%;
-  background:#0b1421;
-  color:var(--text);
-  border:1px solid var(--line);
-  border-radius:8px;
-  padding:10px;
-}
-.add-row button{
-  border:0;
-  border-radius:8px;
-  background:var(--green);
-  font-weight:850;
-  padding:0 14px;
-  color:#06130f;
-}
+.add-row input{min-width:0;width:100%;background:#0b1421;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px}
+.add-row button{border:0;border-radius:8px;background:var(--green);font-weight:850;padding:0 14px;color:#06130f}
 .content{display:flex;flex-direction:column;gap:15px;min-width:0}
-.hero{
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-start;
-  gap:12px;
-  flex-wrap:wrap;
-}
+.hero{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
 .asset-heading{font-size:22px;font-weight:850}
-.price-large{
-  font-size:31px;
-  font-weight:900;
-  margin-top:5px;
-  letter-spacing:-1px;
-}
+.price-large{font-size:31px;font-weight:900;margin-top:5px;letter-spacing:-1px}
 .status{font-size:12px;color:var(--muted);margin-top:6px}
-.metrics,.overview-grid{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:10px;
-}
-.metric,.overview-item{
-  background:#121e2e;
-  border:1px solid var(--line);
-  border-radius:11px;
-  padding:13px;
-  min-width:0;
-}
+.metrics,.overview-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.metric,.overview-item{background:#121e2e;border:1px solid var(--line);border-radius:11px;padding:13px;min-width:0}
 .metric-label{font-size:11px;color:var(--muted);margin-bottom:8px}
-.metric-value{
-  font-size:17px;
-  font-weight:850;
-  overflow-wrap:anywhere;
-}
+.metric-value{font-size:17px;font-weight:850;overflow-wrap:anywhere}
 .overview-item .metric-value{font-size:16px}
-.chart-toolbar{
-  display:flex;
-  justify-content:space-between;
-  gap:12px;
-  align-items:flex-start;
-  flex-wrap:wrap;
-  margin-bottom:15px;
-}
+.chart-toolbar{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:15px}
 .control-group{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.group-label{
-  font-size:10px;
-  color:var(--muted);
-  font-weight:800;
-  text-transform:uppercase;
-  letter-spacing:.6px;
-  margin-right:3px;
-}
-.range-btn,.interval-btn,.chart-actions button{
-  font-size:11px;
-  padding:7px 9px;
-}
+.group-label{font-size:10px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.6px;margin-right:3px}
+.range-btn,.interval-btn,.chart-actions button{font-size:11px;padding:7px 9px}
 .chart-actions{display:flex;flex-wrap:wrap;gap:6px}
-.chart-wrap{height:390px;position:relative}
-.chart-note{
-  font-size:11px;
-  color:var(--muted);
-  margin-top:10px;
-  min-height:16px;
-}
-.positive{color:var(--green)}
-.negative{color:var(--red)}
-.empty-state{
-  padding:18px 10px;
-  text-align:center;
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.6;
-}
-.modal{
-  display:none;
-  position:fixed;
-  inset:0;
-  background:#000b;
-  z-index:20;
-  align-items:center;
-  justify-content:center;
-  padding:18px;
-}
+.chart-wrap{height:390px;position:relative;touch-action:pan-y}
+.chart-wrap canvas{display:block}
+.chart-note{font-size:11px;color:var(--muted);margin-top:10px;min-height:16px}
+.positive{color:var(--green)}.negative{color:var(--red)}
+.empty-state{padding:18px 10px;text-align:center;color:var(--muted);font-size:12px;line-height:1.6}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:20;align-items:center;justify-content:center;padding:18px}
 .modal.open{display:flex}
-.modal-card{
-  width:min(440px,100%);
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:15px;
-  padding:20px;
-}
+.modal-card{width:min(440px,100%);background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:20px}
 .modal-card h2{margin-bottom:15px}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.form-grid label{
-  font-size:11px;
-  color:var(--muted);
-  display:flex;
-  flex-direction:column;
-  gap:6px;
-}
-.form-grid input{
-  width:100%;
-  padding:10px;
-  border:1px solid var(--line);
-  border-radius:8px;
-  background:#0b1421;
-  color:var(--text);
-}
+.form-grid label{font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+.form-grid input{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:#0b1421;color:var(--text)}
 .modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
+
+/* Cycle indicator */
+.cycle-panel{border-color:#385044}
+.cycle-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.cycle-box{background:#121e2e;border:1px solid var(--line);border-radius:10px;padding:12px}
+.cycle-box .metric-value{font-size:15px}
+.cycle-window{background:#142a26;border:1px solid #28634e;border-radius:10px;padding:13px;margin-top:12px}
+.cycle-dates{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:12px}
+.cycle-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.cycle-actions button,.draw-toolbar button{font-size:11px;padding:8px 10px}
+.cycle-edit{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.cycle-edit label{font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:5px}
+.cycle-edit input{width:100%;background:#0b1421;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px}
+.candidate-list{display:flex;flex-direction:column;gap:7px;margin-top:12px}
+.candidate{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px;background:#121e2e;border:1px solid var(--line);border-radius:8px;font-size:11px}
+.candidate button{font-size:10px;padding:6px 8px}
+.cycle-only-note{font-size:11px;color:var(--muted);margin-top:9px}
+
+/* Drawing tools */
+.draw-toolbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.draw-toolbar .tool-label{font-size:10px;color:var(--muted);font-weight:800;margin-right:3px}
+#drawing-layer{position:absolute;inset:0;width:100%;height:100%;z-index:3;touch-action:none;pointer-events:none}
+#drawing-layer.enabled{pointer-events:auto;cursor:crosshair}
+.draw-hint{font-size:10px;color:var(--muted);margin:0 0 9px;min-height:14px}
 @media(max-width:850px){
-  .layout{grid-template-columns:1fr}
-  .watchlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .layout{grid-template-columns:1fr}
+ .watchlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:520px){
-  header{padding:12px}
-  .brand{font-size:15px}
-  .nav-link{font-size:11px;padding:8px}
-  main{padding:11px}
-  .panel{padding:13px}
-  .watchlist{grid-template-columns:1fr 1fr}
-  .chart-wrap{height:300px}
-  .price-large{font-size:26px}
-  .metrics,.overview-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-  .metric,.overview-item{padding:10px}
-  .metric-value{font-size:15px}
-  .chart-toolbar{align-items:flex-start}
-  .group-label{width:100%;margin-bottom:2px}
+ header{padding:12px}.brand{font-size:15px}.nav-link{font-size:11px;padding:8px}
+ main{padding:11px}.panel{padding:13px}
+ .watchlist{grid-template-columns:1fr 1fr}
+ .chart-wrap{height:300px}.price-large{font-size:26px}
+ .metrics,.overview-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .metric,.overview-item{padding:10px}.metric-value{font-size:15px}
+ .chart-toolbar{align-items:flex-start}.group-label{width:100%;margin-bottom:2px}
+ .cycle-summary{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
-
 <body>
 <header>
   <div class="brand">MARKET <span>NOMAD</span></div>
@@ -316,26 +137,20 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
 
 <main>
 <div class="layout">
-
   <aside class="panel">
     <div class="panel-title">
-      <h2>Watchlist</h2>
-      <span class="small" id="asset-count">0 assets</span>
+      <h2>Watchlist</h2><span class="small" id="asset-count">0 assets</span>
     </div>
-
     <div class="watchlist" id="watchlist"></div>
-
     <div class="add-row">
       <input id="new-symbol" placeholder="Add symbol (BTC/USD)" maxlength="32">
       <button id="add-asset">Add</button>
     </div>
-
-    <p class="small">Your watchlist is saved in this browser. Prices are updated when you select an asset or refresh it.</p>
+    <p class="small">Your watchlist is saved in this browser. Prices update when you select or refresh an asset.</p>
     <p class="small" id="watchlist-status"></p>
   </aside>
 
   <section class="content">
-
     <div class="panel">
       <div class="hero">
         <div>
@@ -348,27 +163,63 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
     </div>
 
     <div class="metrics">
-      <div class="metric">
-        <div class="metric-label">Range Return</div>
-        <div class="metric-value" id="range-return">—</div>
+      <div class="metric"><div class="metric-label">Range Return</div><div class="metric-value" id="range-return">—</div></div>
+      <div class="metric"><div class="metric-label">Dollar Change</div><div class="metric-value" id="dollar-change">—</div></div>
+      <div class="metric"><div class="metric-label">Latest Candle</div><div class="metric-value" id="latest-candle">—</div></div>
+      <div class="metric"><div class="metric-label">Data Points</div><div class="metric-value" id="data-points">—</div></div>
+    </div>
+
+    <!-- BTC-only cycle panel -->
+    <div class="panel cycle-panel" id="cycle-panel" style="display:none">
+      <div class="panel-title">
+        <h2>₿ Bitcoin Cycle Low Tracker</h2>
+        <span class="small" id="cycle-status">BTC only</span>
       </div>
-      <div class="metric">
-        <div class="metric-label">Dollar Change</div>
-        <div class="metric-value" id="dollar-change">—</div>
+      <p class="small">Potential cycle lows are detected from daily candles. Confirm or edit a candidate before it becomes a cycle reference.</p>
+
+      <div class="cycle-summary">
+        <div class="cycle-box">
+          <div class="metric-label">Expected next low</div>
+          <div class="metric-value" id="cycle-expected">—</div>
+        </div>
+        <div class="cycle-box">
+          <div class="metric-label">Days remaining</div>
+          <div class="metric-value" id="cycle-countdown">—</div>
+        </div>
+        <div class="cycle-box">
+          <div class="metric-label">Last confirmed low</div>
+          <div class="metric-value" id="cycle-last">—</div>
+        </div>
       </div>
-      <div class="metric">
-        <div class="metric-label">Latest Candle</div>
-        <div class="metric-value" id="latest-candle">—</div>
+
+      <div class="cycle-window">
+        <strong>Next potential low window</strong>
+        <div class="cycle-dates">
+          <span>Earliest: <b id="cycle-earliest">—</b></span>
+          <span>Latest: <b id="cycle-latest">—</b></span>
+        </div>
+        <div class="small" style="margin-top:7px">Based on 54–66 days after the latest confirmed low (60-day midpoint).</div>
       </div>
-      <div class="metric">
-        <div class="metric-label">Data Points</div>
-        <div class="metric-value" id="data-points">—</div>
+
+      <div class="cycle-edit">
+        <label>Confirmed low date
+          <input type="date" id="cycle-date">
+        </label>
+        <label>Low price (USD)
+          <input type="number" min="0" step="any" id="cycle-price" placeholder="Enter low price">
+        </label>
       </div>
+      <div class="cycle-actions">
+        <button class="primary" id="save-cycle-low">Save confirmed low</button>
+        <button class="secondary" id="scan-cycle">Scan daily history</button>
+      </div>
+      <div class="small" id="cycle-scan-status" style="margin-top:9px">Starting reference: December 5, 2026. Enter its price if you want to record it.</div>
+      <div class="candidate-list" id="cycle-candidates"></div>
+      <div class="cycle-only-note">Cycle timing is a research tool, not a prediction or guarantee of a market bottom.</div>
     </div>
 
     <div class="panel">
       <div class="chart-toolbar">
-
         <div class="control-group">
           <span class="group-label">Historical Range</span>
           <button class="range-btn active" data-range="1day">1D</button>
@@ -380,7 +231,6 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
           <button class="range-btn" data-range="5year">5Y</button>
           <button class="range-btn" data-range="all">ALL</button>
         </div>
-
         <div class="control-group">
           <span class="group-label">Candle Interval</span>
           <button class="interval-btn" data-interval="1min">1m</button>
@@ -391,7 +241,6 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
           <button class="interval-btn" data-interval="1day">1D</button>
           <button class="interval-btn" data-interval="1week">1W</button>
         </div>
-
         <div class="chart-actions">
           <button class="control active" id="line-btn">Line</button>
           <button class="control" id="candle-btn">Candles</button>
@@ -402,39 +251,33 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
         </div>
       </div>
 
+      <div class="draw-toolbar">
+        <span class="tool-label">DRAW</span>
+        <button class="control" id="draw-select">Select</button>
+        <button class="control" id="draw-line">Straight line</button>
+        <button class="control" id="draw-free">Scribble</button>
+        <button class="control" id="draw-undo">Undo</button>
+        <button class="control" id="draw-delete">Delete selected</button>
+        <button class="control" id="draw-clear">Clear all</button>
+      </div>
+      <div class="draw-hint" id="draw-hint">Choose a drawing tool. Drawings are saved separately for each asset in this browser.</div>
+
       <div class="chart-wrap" id="chart-wrap">
         <canvas id="market-chart"></canvas>
+        <canvas id="drawing-layer"></canvas>
       </div>
-      <div class="chart-note" id="chart-note">
-        Select an asset to load historical market data.
-      </div>
+      <div class="chart-note" id="chart-note">Select an asset to load historical market data.</div>
     </div>
 
     <div class="panel">
-      <div class="panel-title">
-        <h2>Market Overview</h2>
-        <span class="small" id="overview-label">Selected range</span>
-      </div>
+      <div class="panel-title"><h2>Market Overview</h2><span class="small" id="overview-label">Selected range</span></div>
       <div class="overview-grid">
-        <div class="overview-item">
-          <div class="metric-label">Period High</div>
-          <div class="metric-value" id="period-high">—</div>
-        </div>
-        <div class="overview-item">
-          <div class="metric-label">Period Low</div>
-          <div class="metric-value" id="period-low">—</div>
-        </div>
-        <div class="overview-item">
-          <div class="metric-label">First Price</div>
-          <div class="metric-value" id="first-price">—</div>
-        </div>
-        <div class="overview-item">
-          <div class="metric-label">Last Price</div>
-          <div class="metric-value" id="last-price">—</div>
-        </div>
+        <div class="overview-item"><div class="metric-label">Period High</div><div class="metric-value" id="period-high">—</div></div>
+        <div class="overview-item"><div class="metric-label">Period Low</div><div class="metric-value" id="period-low">—</div></div>
+        <div class="overview-item"><div class="metric-label">First Price</div><div class="metric-value" id="first-price">—</div></div>
+        <div class="overview-item"><div class="metric-label">Last Price</div><div class="metric-value" id="last-price">—</div></div>
       </div>
     </div>
-
   </section>
 </div>
 </main>
@@ -443,14 +286,8 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
   <div class="modal-card">
     <h2>Add an asset</h2>
     <div class="form-grid">
-      <label>
-        Symbol
-        <input id="modal-symbol" placeholder="e.g. SOL/USD">
-      </label>
-      <label>
-        Display name
-        <input id="modal-name" placeholder="e.g. Solana">
-      </label>
+      <label>Symbol<input id="modal-symbol" placeholder="e.g. SOL/USD"></label>
+      <label>Display name<input id="modal-name" placeholder="e.g. Solana"></label>
     </div>
     <div class="modal-actions">
       <button class="secondary" id="cancel-add">Cancel</button>
@@ -462,642 +299,508 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
 <footer>MARKET NOMAD · Personal market dashboard</footer>
 
 <script>
-const DEFAULT_ASSETS = [
-  {symbol:"BTC/USD",name:"Bitcoin",short:"BTC"},
-  {symbol:"ETH/USD",name:"Ethereum",short:"ETH"},
-  {symbol:"XRP/USD",name:"XRP",short:"XRP"},
-  {symbol:"QNT/USD",name:"Quant",short:"QNT"},
-  {symbol:"XAU/USD",name:"Gold",short:"GOLD"},
-  {symbol:"XAG/USD",name:"Silver",short:"SILVER"},
-  {symbol:"SPX",name:"S&P 500",short:"SPX"},
-  {symbol:"MSTR",name:"Strategy",short:"MSTR"},
-  {symbol:"COIN",name:"Coinbase",short:"COIN"},
-  {symbol:"NVDA",name:"NVIDIA",short:"NVDA"}
+const DEFAULT_ASSETS=[
+ {symbol:"BTC/USD",name:"Bitcoin",short:"BTC"},
+ {symbol:"ETH/USD",name:"Ethereum",short:"ETH"},
+ {symbol:"XRP/USD",name:"XRP",short:"XRP"},
+ {symbol:"QNT/USD",name:"Quant",short:"QNT"},
+ {symbol:"XAU/USD",name:"Gold",short:"GOLD"},
+ {symbol:"XAG/USD",name:"Silver",short:"SILVER"},
+ {symbol:"SPX",name:"S&P 500",short:"SPX"},
+ {symbol:"MSTR",name:"Strategy",short:"MSTR"},
+ {symbol:"COIN",name:"Coinbase",short:"COIN"},
+ {symbol:"NVDA",name:"NVIDIA",short:"NVDA"}
 ];
 
-const STORAGE_KEY = "mn-assets";
-const $ = id => document.getElementById(id);
+const STORAGE_KEY="mn-assets";
+const CYCLE_KEY="mn-btc-cycle-lows";
+const DRAW_KEY="mn-chart-drawings";
+const $=id=>document.getElementById(id);
 
-let assets = loadAssets();
-let selected = assets[0] || null;
-let selectedRange = "1day";
-let candleInterval = "1h";
-let chartStyle = "line";
-let chart = null;
-let latestPoints = [];
-let requestNumber = 0;
-let expanded = false;
-let loading = false;
+let assets=loadAssets();
+let selected=assets[0]||null;
+let selectedRange="1day",candleInterval="1h",chartStyle="line";
+let chart=null,latestPoints=[],requestNumber=0,expanded=false;
+let cycleLows=loadCycleLows();
+let cycleCandidates=[];
+let dailyScanBusy=false;
+let drawings=loadDrawings();
+let drawingMode="select",currentStroke=null,selectedDrawing=-1;
 
-const rangeDays = {
-  "1day":1,
-  "1week":7,
-  "1month":30,
-  "3month":90,
-  "6month":180,
-  "1year":365,
-  "5year":1825,
-  "all":null
-};
-
-const rangeLabels = {
-  "1day":"1D",
-  "1week":"1W",
-  "1month":"1M",
-  "3month":"3M",
-  "6month":"6M",
-  "1year":"1Y",
-  "5year":"5Y",
-  "all":"ALL"
-};
-
-const intervalLabels = {
-  "1min":"1m",
-  "5min":"5m",
-  "15min":"15m",
-  "1h":"1H",
-  "4h":"4H",
-  "1day":"1D",
-  "1week":"1W"
-};
+const rangeDays={"1day":1,"1week":7,"1month":30,"3month":90,"6month":180,"1year":365,"5year":1825,"all":null};
+const rangeLabels={"1day":"1D","1week":"1W","1month":"1M","3month":"3M","6month":"6M","1year":"1Y","5year":"5Y","all":"ALL"};
+const intervalLabels={"1min":"1m","5min":"5m","15min":"15m","1h":"1H","4h":"4H","1day":"1D","1week":"1W"};
 
 function loadAssets(){
-  try{
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-    if(!Array.isArray(saved)) return DEFAULT_ASSETS.map(a=>({...a}));
-
-    return saved.map(a=>({
-      symbol:String(a.symbol || a.ticker || "").trim().toUpperCase(),
-      name:String(a.name || a.symbol || a.ticker || "Asset"),
-      short:String(a.short || a.symbol || a.ticker || "ASSET").toUpperCase(),
-      price:Number.isFinite(Number(a.price)) && a.price !== null ? Number(a.price) : null,
-      priceUpdated:a.priceUpdated || null
-    })).filter(a=>a.symbol);
-  }catch(error){
-    return DEFAULT_ASSETS.map(a=>({...a}));
-  }
+ try{
+  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");
+  if(!Array.isArray(saved))return DEFAULT_ASSETS.map(a=>({...a}));
+  return saved.map(a=>({
+   symbol:String(a.symbol||a.ticker||"").trim().toUpperCase(),
+   name:String(a.name||a.symbol||a.ticker||"Asset"),
+   short:String(a.short||a.symbol||a.ticker||"ASSET").toUpperCase(),
+   price:Number.isFinite(Number(a.price))&&a.price!==null?Number(a.price):null,
+   priceUpdated:a.priceUpdated||null
+  })).filter(a=>a.symbol);
+ }catch(e){return DEFAULT_ASSETS.map(a=>({...a}));}
 }
-
-function saveAssets(){
-  try{
-    localStorage.setItem(STORAGE_KEY,JSON.stringify(assets));
-  }catch(error){
-    console.warn("Could not save watchlist:",error);
-  }
+function saveAssets(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(assets));}catch(e){}}
+function loadCycleLows(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(CYCLE_KEY)||"null");
+  if(Array.isArray(saved)&&saved.length)return saved;
+ }catch(e){}
+ return [{date:"2026-12-05",price:null,source:"Starting reference",confirmed:true}];
 }
-
+function saveCycleLows(){localStorage.setItem(CYCLE_KEY,JSON.stringify(cycleLows));}
+function loadDrawings(){try{return JSON.parse(localStorage.getItem(DRAW_KEY)||"{}")||{};}catch(e){return {};}}
+function saveDrawings(){try{localStorage.setItem(DRAW_KEY,JSON.stringify(drawings));}catch(e){setText("draw-hint","Storage is full; some drawings may not save.");}}
+function drawingKey(){return selected?selected.symbol:"";}
+function currentDrawings(){if(!drawings[drawingKey()])drawings[drawingKey()]=[];return drawings[drawingKey()];}
 function money(value){
-  if(value === null || value === undefined || !Number.isFinite(Number(value))) return "—";
-  const n = Number(value);
-  return new Intl.NumberFormat("en-US",{
-    style:"currency",
-    currency:"USD",
-    minimumFractionDigits:2,
-    maximumFractionDigits:n < 1 ? 6 : 2
-  }).format(n);
+ if(value===null||value===undefined||!Number.isFinite(Number(value)))return "—";
+ const n=Number(value);
+ return new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",minimumFractionDigits:2,maximumFractionDigits:n<1?6:2}).format(n);
 }
-
 function compactMoney(value){
-  if(!Number.isFinite(Number(value))) return "—";
-  return new Intl.NumberFormat("en-US",{
-    style:"currency",
-    currency:"USD",
-    notation:"compact",
-    maximumFractionDigits:2
-  }).format(Number(value));
+ if(!Number.isFinite(Number(value)))return "—";
+ return new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",notation:"compact",maximumFractionDigits:2}).format(Number(value));
 }
-
-function setText(id,value){
-  $(id).textContent = value;
-}
-
+function setText(id,value){$(id).textContent=value;}
+function formatDate(date){return new Date(date+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});}
+function addDays(date,days){const d=new Date(date+"T12:00:00");d.setDate(d.getDate()+days);return d.toISOString().slice(0,10);}
+function daysBetween(a,b){return Math.round((new Date(b+"T12:00:00")-new Date(a+"T12:00:00"))/86400000);}
+function isBTC(){return !!selected&&selected.symbol==="BTC/USD";}
 function formatUpdated(value){
-  if(!value) return "Not updated";
-  const date = new Date(value);
-  if(!Number.isFinite(date.getTime())) return "Not updated";
-  return "Updated "+date.toLocaleTimeString([],{
-    hour:"numeric",
-    minute:"2-digit"
-  });
+ if(!value)return "Not updated";
+ const date=new Date(value);if(!Number.isFinite(date.getTime()))return "Not updated";
+ return "Updated "+date.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
 }
 
 function renderList(){
-  const container = $("watchlist");
-  container.replaceChildren();
-  setText("asset-count",assets.length+" assets");
-
-  if(!assets.length){
-    const empty = document.createElement("div");
-    empty.className = "empty-state";
-    empty.textContent = "Your watchlist is empty. Add a symbol above to get started.";
-    container.appendChild(empty);
-    return;
-  }
-
-  assets.forEach(asset=>{
-    const row = document.createElement("div");
-    row.className = "asset-row"+(
-      selected && selected.symbol === asset.symbol ? " selected" : ""
-    );
-
-    const choose = document.createElement("button");
-    choose.type = "button";
-    choose.className = "asset-select";
-
-    const info = document.createElement("span");
-    info.className = "asset-info";
-
-    const symbol = document.createElement("span");
-    symbol.className = "asset-symbol";
-    symbol.textContent = asset.short;
-
-    const name = document.createElement("span");
-    name.className = "asset-name";
-    name.textContent = asset.name;
-
-    info.append(symbol,name);
-
-    const right = document.createElement("span");
-    right.className = "asset-right";
-
-    const price = document.createElement("span");
-    price.className = "asset-price";
-    price.textContent = asset.price !== null ? money(asset.price) : "—";
-
-    const updated = document.createElement("span");
-    updated.className = "asset-updated";
-    updated.textContent = formatUpdated(asset.priceUpdated);
-
-    right.append(price,updated);
-    choose.append(info,right);
-    choose.addEventListener("click",()=>selectAsset(asset));
-
-    const remove = document.createElement("button");
-    remove.type = "button";
-    remove.className = "remove-asset";
-    remove.title = "Remove "+asset.short;
-    remove.setAttribute("aria-label","Remove "+asset.short);
-    remove.textContent = "×";
-    remove.addEventListener("click",()=>removeAsset(asset.symbol));
-
-    row.append(choose,remove);
-    container.appendChild(row);
-  });
+ const container=$("watchlist");container.replaceChildren();setText("asset-count",assets.length+" assets");
+ if(!assets.length){
+  const empty=document.createElement("div");empty.className="empty-state";empty.textContent="Your watchlist is empty. Add a symbol above to get started.";container.appendChild(empty);return;
+ }
+ assets.forEach(asset=>{
+  const row=document.createElement("div");row.className="asset-row"+(selected&&selected.symbol===asset.symbol?" selected":"");
+  const choose=document.createElement("button");choose.type="button";choose.className="asset-select";
+  const info=document.createElement("span");info.className="asset-info";
+  const symbol=document.createElement("span");symbol.className="asset-symbol";symbol.textContent=asset.short;
+  const name=document.createElement("span");name.className="asset-name";name.textContent=asset.name;
+  info.append(symbol,name);
+  const right=document.createElement("span");right.className="asset-right";
+  const price=document.createElement("span");price.className="asset-price";price.textContent=asset.price!==null?money(asset.price):"—";
+  const updated=document.createElement("span");updated.className="asset-updated";updated.textContent=formatUpdated(asset.priceUpdated);
+  right.append(price,updated);choose.append(info,right);choose.addEventListener("click",()=>selectAsset(asset));
+  const remove=document.createElement("button");remove.type="button";remove.className="remove-asset";remove.title="Remove "+asset.short;remove.textContent="×";
+  remove.addEventListener("click",()=>removeAsset(asset.symbol));
+  row.append(choose,remove);container.appendChild(row);
+ });
 }
-
 function removeAsset(symbol){
-  assets = assets.filter(a=>a.symbol !== symbol);
-  saveAssets();
-
-  if(selected && selected.symbol === symbol){
-    selected = assets[0] || null;
-  }
-
-  renderList();
-
-  if(selected){
-    selectAsset(selected);
-  }else{
-    clearSelectedView();
-  }
+ assets=assets.filter(a=>a.symbol!==symbol);saveAssets();
+ if(selected&&selected.symbol===symbol)selected=assets[0]||null;
+ renderList();if(selected)selectAsset(selected);else clearSelectedView();
 }
-
 function clearMetricValues(){
-  [
-    "range-return","dollar-change","latest-candle","data-points",
-    "period-high","period-low","first-price","last-price"
-  ].forEach(id=>setText(id,"—"));
-
-  $("range-return").className = "metric-value";
-  $("dollar-change").className = "metric-value";
-  setText("overview-label","Selected range");
+ ["range-return","dollar-change","latest-candle","data-points","period-high","period-low","first-price","last-price"].forEach(id=>setText(id,"—"));
+ $("range-return").className="metric-value";$("dollar-change").className="metric-value";setText("overview-label","Selected range");
 }
-
 function clearSelectedView(){
-  requestNumber++;
-  selected = null;
-  latestPoints = [];
-  destroyChart();
-  clearMetricValues();
-  setText("asset-title","No asset selected");
-  setText("main-price","—");
-  setText("data-status","Add an asset to begin.");
-  setText("chart-note","Your chart will appear here when an asset is selected.");
-  renderList();
+ requestNumber++;selected=null;latestPoints=[];destroyChart();clearMetricValues();
+ setText("asset-title","No asset selected");setText("main-price","—");setText("data-status","Add an asset to begin.");
+ setText("chart-note","Your chart will appear here when an asset is selected.");renderList();renderDrawingLayer();
 }
-
 function setActiveButtons(){
-  document.querySelectorAll(".range-btn").forEach(button=>{
-    button.classList.toggle("active",button.dataset.range === selectedRange);
-  });
-
-  document.querySelectorAll(".interval-btn").forEach(button=>{
-    button.classList.toggle("active",button.dataset.interval === candleInterval);
-  });
-
-  $("line-btn").classList.toggle("active",chartStyle === "line");
-  $("candle-btn").classList.toggle("active",chartStyle === "candles");
+ document.querySelectorAll(".range-btn").forEach(b=>b.classList.toggle("active",b.dataset.range===selectedRange));
+ document.querySelectorAll(".interval-btn").forEach(b=>b.classList.toggle("active",b.dataset.interval===candleInterval));
+ $("line-btn").classList.toggle("active",chartStyle==="line");$("candle-btn").classList.toggle("active",chartStyle==="candles");
 }
-
 function parseDate(value){
-  if(typeof value === "number"){
-    return value < 1000000000000 ? value * 1000 : value;
-  }
-
-  const parsed = Date.parse(value);
-  return Number.isFinite(parsed) ? parsed : NaN;
+ if(typeof value==="number")return value<1000000000000?value*1000:value;
+ const parsed=Date.parse(value);return Number.isFinite(parsed)?parsed:NaN;
 }
-
 function normalizeValues(values){
-  if(!Array.isArray(values)) return [];
-
-  return values.map(v=>{
-    const time = parseDate(v.datetime || v.date || v.timestamp);
-    const close = Number(v.close);
-    const open = Number(v.open ?? v.close);
-    const high = Number(v.high ?? v.close);
-    const low = Number(v.low ?? v.close);
-
-    return {
-      x:time,
-      o:open,
-      h:high,
-      l:low,
-      c:close,
-      y:close
-    };
-  }).filter(p=>
-    Number.isFinite(p.x) &&
-    Number.isFinite(p.o) &&
-    Number.isFinite(p.h) &&
-    Number.isFinite(p.l) &&
-    Number.isFinite(p.c)
-  ).sort((a,b)=>a.x-b.x);
+ if(!Array.isArray(values))return [];
+ return values.map(v=>{
+  const time=parseDate(v.datetime||v.date||v.timestamp),close=Number(v.close);
+  const open=Number(v.open??v.close),high=Number(v.high??v.close),low=Number(v.low??v.close);
+  return {x:time,o:open,h:high,l:low,c:close,y:close};
+ }).filter(p=>Number.isFinite(p.x)&&Number.isFinite(p.o)&&Number.isFinite(p.h)&&Number.isFinite(p.l)&&Number.isFinite(p.c)).sort((a,b)=>a.x-b.x);
 }
-
 function filterRange(points){
-  if(!points.length) return [];
-
-  const days = rangeDays[selectedRange];
-  if(days === null) return points;
-
-  const cutoff = Date.now() - days * 86400000;
-  const filtered = points.filter(p=>p.x >= cutoff);
-
-  return filtered.length ? filtered : [points[points.length-1]];
+ if(!points.length)return [];
+ const days=rangeDays[selectedRange];if(days===null)return points;
+ const cutoff=Date.now()-days*86400000;const filtered=points.filter(p=>p.x>=cutoff);
+ return filtered.length?filtered:[points[points.length-1]];
 }
-
-function destroyChart(){
-  if(chart){
-    chart.destroy();
-    chart = null;
-  }
+function destroyChart(){if(chart){chart.destroy();chart=null;}}
+function getNextWindow(){
+ if(!cycleLows.length)return null;
+ const last=[...cycleLows].sort((a,b)=>a.date.localeCompare(b.date)).at(-1);
+ return {last,earliest:addDays(last.date,54),expected:addDays(last.date,60),latest:addDays(last.date,66)};
 }
+function drawCycleOverlay(chartInstance){
+ if(!isBTC())return;
+ const window=getNextWindow();if(!window)return;
+ const x=chartInstance.scales.x,area=chartInstance.chartArea,ctx=chartInstance.ctx;
+ const left=x.getPixelForValue(new Date(window.earliest+"T00:00:00").getTime());
+ const right=x.getPixelForValue(new Date(window.latest+"T23:59:59").getTime());
+ if(!Number.isFinite(left)||!Number.isFinite(right)||right<area.left||left>area.right)return;
+ ctx.save();ctx.fillStyle="rgba(232,189,99,.13)";
+ ctx.fillRect(Math.max(left,area.left),area.top,Math.min(right,area.right)-Math.max(left,area.left),area.bottom-area.top);
+ ctx.strokeStyle="rgba(232,189,99,.8)";ctx.setLineDash([5,5]);ctx.lineWidth=1;
+ [left,right].forEach(px=>{if(px>=area.left&&px<=area.right){ctx.beginPath();ctx.moveTo(px,area.top);ctx.lineTo(px,area.bottom);ctx.stroke();}});
+ const expectedX=x.getPixelForValue(new Date(window.expected+"T12:00:00").getTime());
+ if(expectedX>=area.left&&expectedX<=area.right){
+  ctx.strokeStyle="#e8bd63";ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(expectedX,area.top);ctx.lineTo(expectedX,area.bottom);ctx.stroke();
+ }
+ ctx.restore();
+}
+const cyclePlugin={id:"cycleWindow",afterDraw(instance){drawCycleOverlay(instance);}};
 
 function drawChart(points){
-  destroyChart();
-
-  const ctx = $("market-chart").getContext("2d");
-  const isCandles = chartStyle === "candles";
-
-  const dataset = isCandles ? {
-    label:selected ? selected.short : "Asset",
-    data:points,
-    color:{
-      up:"#25d69a",
-      down:"#ff647c",
-      unchanged:"#91a0b5"
-    },
-    borderColor:{
-      up:"#25d69a",
-      down:"#ff647c",
-      unchanged:"#91a0b5"
-    }
-  } : {
-    label:selected ? selected.short : "Asset",
-    data:points.map(p=>({x:p.x,y:p.c})),
-    borderColor:"#25d69a",
-    backgroundColor:"rgba(37,214,154,.12)",
-    borderWidth:2,
-    pointRadius:0,
-    tension:.18,
-    fill:true
-  };
-
-  chart = new Chart(ctx,{
-    type:isCandles ? "candlestick" : "line",
-    data:{datasets:[dataset]},
-    options:{
-      responsive:true,
-      maintainAspectRatio:false,
-      animation:false,
-      parsing:false,
-      interaction:{mode:"index",intersect:false},
-      plugins:{
-        legend:{display:false},
-        tooltip:{
-          callbacks:{
-            label(context){
-              if(isCandles){
-                const p = context.raw;
-                return [
-                  "Open: "+money(p.o),
-                  "High: "+money(p.h),
-                  "Low: "+money(p.l),
-                  "Close: "+money(p.c)
-                ];
-              }
-              return context.dataset.label+": "+money(context.parsed.y);
-            }
-          }
-        },
-        zoom:{
-          pan:{enabled:true,mode:"x"},
-          zoom:{
-            wheel:{enabled:true},
-            pinch:{enabled:true},
-            mode:"x"
-          }
-        }
-      },
-      scales:{
-        x:{
-          type:"time",
-          time:{tooltipFormat:"MMM dd, yyyy HH:mm"},
-          ticks:{color:"#91a0b5",maxTicksLimit:8},
-          grid:{color:"rgba(145,160,181,.08)"}
-        },
-        y:{
-          position:"right",
-          ticks:{
-            color:"#91a0b5",
-            callback:value=>compactMoney(value)
-          },
-          grid:{color:"rgba(145,160,181,.08)"}
-        }
-      }
-    }
-  });
-}
-
-function updateSelectedPrice(price){
-  if(!selected || !Number.isFinite(price)) return;
-
-  selected.price = price;
-  selected.priceUpdated = new Date().toISOString();
-
-  const index = assets.findIndex(a=>a.symbol === selected.symbol);
-  if(index !== -1){
-    assets[index].price = price;
-    assets[index].priceUpdated = selected.priceUpdated;
+ destroyChart();
+ const ctx=$("market-chart").getContext("2d"),isCandles=chartStyle==="candles";
+ const dataset=isCandles?{
+  label:selected?selected.short:"Asset",data:points,
+  color:{up:"#25d69a",down:"#ff647c",unchanged:"#91a0b5"},
+  borderColor:{up:"#25d69a",down:"#ff647c",unchanged:"#91a0b5"}
+ }:{
+  label:selected?selected.short:"Asset",data:points.map(p=>({x:p.x,y:p.c})),
+  borderColor:"#25d69a",backgroundColor:"rgba(37,214,154,.12)",borderWidth:2,pointRadius:0,tension:.18,fill:true
+ };
+ chart=new Chart(ctx,{
+  type:isCandles?"candlestick":"line",data:{datasets:[dataset]},plugins:[cyclePlugin],
+  options:{
+   responsive:true,maintainAspectRatio:false,animation:false,parsing:false,
+   interaction:{mode:"index",intersect:false},
+   plugins:{
+    legend:{display:false},
+    tooltip:{callbacks:{label(context){
+     if(isCandles){const p=context.raw;return ["Open: "+money(p.o),"High: "+money(p.h),"Low: "+money(p.l),"Close: "+money(p.c)];}
+     return context.dataset.label+": "+money(context.parsed.y);
+    }}},
+    zoom:{pan:{enabled:true,mode:"x"},zoom:{wheel:{enabled:true},pinch:{enabled:true},mode:"x"}}
+   },
+   scales:{
+    x:{type:"time",time:{tooltipFormat:"MMM dd, yyyy HH:mm"},ticks:{color:"#91a0b5",maxTicksLimit:8},grid:{color:"rgba(145,160,181,.08)"}},
+    y:{position:"right",ticks:{color:"#91a0b5",callback:value=>compactMoney(value)},grid:{color:"rgba(145,160,181,.08)"}}
+   }
   }
-
-  saveAssets();
-  renderList();
+ });
+ requestAnimationFrame(renderDrawingLayer);
 }
-
+function updateSelectedPrice(price){
+ if(!selected||!Number.isFinite(price))return;
+ selected.price=price;selected.priceUpdated=new Date().toISOString();
+ const index=assets.findIndex(a=>a.symbol===selected.symbol);
+ if(index!==-1){assets[index].price=price;assets[index].priceUpdated=selected.priceUpdated;}
+ saveAssets();renderList();
+}
 function updateOverview(points){
-  if(!points.length) return;
-
-  const first = points[0].c;
-  const last = points[points.length-1].c;
-  const high = Math.max(...points.map(p=>p.h));
-  const low = Math.min(...points.map(p=>p.l));
-  const change = last-first;
-  const pct = first ? change/first*100 : 0;
-
-  setText("range-return",(pct >= 0 ? "+" : "")+pct.toFixed(2)+"%");
-  $("range-return").className = "metric-value "+(pct >= 0 ? "positive" : "negative");
-
-  setText("dollar-change",(change >= 0 ? "+" : "")+money(change));
-  $("dollar-change").className = "metric-value "+(change >= 0 ? "positive" : "negative");
-
-  setText("latest-candle",intervalLabels[candleInterval]);
-  setText("data-points",points.length.toLocaleString());
-  setText("period-high",money(high));
-  setText("period-low",money(low));
-  setText("first-price",money(first));
-  setText("last-price",money(last));
-  setText("overview-label",rangeLabels[selectedRange]+" · "+intervalLabels[candleInterval]);
-
-  setText("main-price",money(last));
-  updateSelectedPrice(last);
+ if(!points.length)return;
+ const first=points[0].c,last=points[points.length-1].c;
+ const high=Math.max(...points.map(p=>p.h)),low=Math.min(...points.map(p=>p.l));
+ const change=last-first,pct=first?change/first*100:0;
+ setText("range-return",(pct>=0?"+":"")+pct.toFixed(2)+"%");
+ $("range-return").className="metric-value "+(pct>=0?"positive":"negative");
+ setText("dollar-change",(change>=0?"+":"")+money(change));
+ $("dollar-change").className="metric-value "+(change>=0?"positive":"negative");
+ setText("latest-candle",intervalLabels[candleInterval]);setText("data-points",points.length.toLocaleString());
+ setText("period-high",money(high));setText("period-low",money(low));setText("first-price",money(first));setText("last-price",money(last));
+ setText("overview-label",rangeLabels[selectedRange]+" · "+intervalLabels[candleInterval]);
+ setText("main-price",money(last));updateSelectedPrice(last);
 }
-
-function setStatus(message){
-  setText("data-status",message);
-}
-
-function showCachedPrice(asset){
-  setText("main-price",asset && asset.price !== null ? money(asset.price) : "—");
-}
+function setStatus(message){setText("data-status",message);}
+function showCachedPrice(asset){setText("main-price",asset&&asset.price!==null?money(asset.price):"—");}
 
 async function selectAsset(asset){
-  if(!asset) return;
+ if(!asset)return;
+ selected=asset;renderList();setActiveButtons();clearMetricValues();
+ setText("asset-title",asset.name+" ("+asset.short+")");showCachedPrice(asset);setStatus("Loading market data…");
+ setText("chart-note","Requesting historical data from your market-data provider.");
+ $("cycle-panel").style.display=isBTC()?"block":"none";
+ if(isBTC()){renderCyclePanel();if(!cycleCandidates.length)scanCycleLows(false);}
+ drawingMode="select";setDrawingMode("select");
+ const thisRequest=++requestNumber;$("refresh-btn").disabled=true;
+ const url="/api/market?symbol="+encodeURIComponent(asset.symbol)+"&range="+encodeURIComponent(selectedRange)+"&interval="+encodeURIComponent(candleInterval);
+ try{
+  const response=await fetch(url,{cache:"no-store"}),result=await response.json();
+  if(thisRequest!==requestNumber)return;
+  if(!response.ok)throw new Error(result.error||"Market data request failed.");
+  if(result.status==="error")throw new Error(result.message||"The provider returned an error.");
+  const allPoints=normalizeValues(result.values),points=filterRange(allPoints);
+  if(!points.length)throw new Error("No valid price history was returned for this symbol and interval.");
+  latestPoints=points;drawChart(points);updateOverview(points);
+  let message="Provider data · "+rangeLabels[selectedRange]+" range · "+intervalLabels[candleInterval]+" candles";
+  if(result.meta&&result.meta.capped)message+=" · Provider history limit reached";
+  setStatus(message);
+  setText("chart-note","Showing "+points.length+" real provider candles. Use wheel or pinch to zoom; drag to pan when drawing is off.");
+ }catch(error){
+  if(thisRequest!==requestNumber)return;
+  latestPoints=[];destroyChart();clearMetricValues();
+  setStatus("Data unavailable · "+error.message);
+  setText("chart-note","No demo prices are shown or saved. Your last saved price, if available, is retained.");
+ }finally{if(thisRequest===requestNumber)$("refresh-btn").disabled=false;}
+}
+function reloadCurrent(){if(selected)selectAsset(selected);}
 
-  selected = asset;
-  renderList();
-  setActiveButtons();
-  clearMetricValues();
-
-  setText("asset-title",asset.name+" ("+asset.short+")");
-  showCachedPrice(asset);
-  setStatus("Loading market data…");
-  setText("chart-note","Requesting historical data from your market-data provider.");
-
-  const thisRequest = ++requestNumber;
-  loading = true;
-  $("refresh-btn").disabled = true;
-
-  const url = "/api/market?symbol="+encodeURIComponent(asset.symbol)+
-    "&range="+encodeURIComponent(selectedRange)+
-    "&interval="+encodeURIComponent(candleInterval);
-
-  try{
-    const response = await fetch(url,{cache:"no-store"});
-    const result = await response.json();
-
-    if(thisRequest !== requestNumber) return;
-
-    if(!response.ok){
-      throw new Error(result.error || "Market data request failed.");
-    }
-
-    if(result.status === "error"){
-      throw new Error(result.message || "The provider returned an error.");
-    }
-
-    const allPoints = normalizeValues(result.values);
-    const points = filterRange(allPoints);
-
-    if(!points.length){
-      throw new Error("No valid price history was returned for this symbol and interval.");
-    }
-
-    latestPoints = points;
-    drawChart(points);
-    updateOverview(points);
-
-    let message = "Provider data · "+rangeLabels[selectedRange]+
-      " range · "+intervalLabels[candleInterval]+" candles";
-
-    if(result.meta && result.meta.capped){
-      message += " · Provider history limit reached";
-    }
-
-    setStatus(message);
-    setText("chart-note",
-      "Showing "+points.length+" real provider candles. " +
-      "Use the mouse wheel or pinch to zoom; drag to pan."
-    );
-
-  }catch(error){
-    if(thisRequest !== requestNumber) return;
-
-    latestPoints = [];
-    destroyChart();
-    clearMetricValues();
-
-    setStatus("Data unavailable · "+error.message);
-    setText("chart-note",
-      "No demo prices are being shown or saved. Your last saved price, if available, is retained."
-    );
-
-  }finally{
-    if(thisRequest === requestNumber){
-      loading = false;
-      $("refresh-btn").disabled = false;
-    }
+function renderCyclePanel(){
+ if(!isBTC())return;
+ const window=getNextWindow();if(!window)return;
+ setText("cycle-last",formatDate(window.last.date));
+ setText("cycle-expected",formatDate(window.expected));
+ setText("cycle-earliest",formatDate(window.earliest));
+ setText("cycle-latest",formatDate(window.latest));
+ const remaining=daysBetween(new Date().toISOString().slice(0,10),window.expected);
+ setText("cycle-countdown",remaining>0?remaining+" days":remaining===0?"Today":Math.abs(remaining)+" days past");
+ $("cycle-date").value=window.last.date;
+ $("cycle-price").value=window.last.price??"";
+ setText("cycle-status",cycleLows.length+" confirmed low"+(cycleLows.length===1?"":"s"));
+ renderCandidateList();
+ if(chart)chart.draw();
+}
+function renderCandidateList(){
+ const container=$("cycle-candidates");container.replaceChildren();
+ if(!cycleCandidates.length){
+  const p=document.createElement("div");p.className="small";p.textContent="No unconfirmed low candidates. Scan daily history to look for potential swing lows.";container.appendChild(p);return;
+ }
+ cycleCandidates.slice(-8).reverse().forEach(candidate=>{
+  const row=document.createElement("div");row.className="candidate";
+  const label=document.createElement("span");label.textContent=formatDate(candidate.date)+" · "+money(candidate.price);
+  const actions=document.createElement("span");
+  const edit=document.createElement("button");edit.className="secondary";edit.textContent="Edit";
+  edit.addEventListener("click",()=>{$("cycle-date").value=candidate.date;$("cycle-price").value=candidate.price;setText("cycle-scan-status","Candidate loaded. Edit if needed, then save confirmed low.");});
+  const confirm=document.createElement("button");confirm.className="primary";confirm.textContent="Confirm";
+  confirm.addEventListener("click",()=>confirmCandidate(candidate));
+  actions.append(edit,confirm);row.append(label,actions);container.appendChild(row);
+ });
+}
+function confirmCandidate(candidate){
+ const existing=cycleLows.findIndex(l=>l.date===candidate.date);
+ const low={date:candidate.date,price:candidate.price,source:"Daily candle candidate",confirmed:true};
+ if(existing>=0)cycleLows[existing]=low;else cycleLows.push(low);
+ cycleLows.sort((a,b)=>a.date.localeCompare(b.date));saveCycleLows();
+ cycleCandidates=cycleCandidates.filter(c=>c.date!==candidate.date);
+ renderCyclePanel();setText("cycle-scan-status","Confirmed "+formatDate(candidate.date)+". Future windows recalculated.");
+}
+function saveManualCycleLow(){
+ const date=$("cycle-date").value,priceRaw=$("cycle-price").value;
+ if(!date){alert("Please enter a low date.");return;}
+ const price=priceRaw===""?null:Number(priceRaw);
+ if(price!==null&&(!Number.isFinite(price)||price<=0)){alert("Enter a valid price or leave it blank.");return;}
+ const low={date,price,source:"Manually entered",confirmed:true};
+ const index=cycleLows.findIndex(l=>l.date===date);
+ if(index>=0)cycleLows[index]=low;else cycleLows.push(low);
+ cycleLows.sort((a,b)=>a.date.localeCompare(b.date));saveCycleLows();
+ renderCyclePanel();setText("cycle-scan-status","Saved confirmed low for "+formatDate(date)+". Projections updated.");
+}
+async function scanCycleLows(showMessage=true){
+ if(!isBTC()||dailyScanBusy)return;
+ dailyScanBusy=true;setText("cycle-scan-status","Scanning daily Bitcoin history for potential swing lows…");
+ try{
+  const response=await fetch("/api/market?symbol=BTC%2FUSD&range=5year&interval=1day",{cache:"no-store"});
+  const result=await response.json();
+  if(!response.ok||result.status==="error")throw new Error(result.error||result.message||"Daily history unavailable.");
+  const points=normalizeValues(result.values);
+  if(points.length<15)throw new Error("Not enough daily candles to scan.");
+  const confirmedDates=new Set(cycleLows.map(l=>l.date));
+  const found=[];
+  // Five candles on either side define a candidate local low.
+  // Five later candles must exist before the candidate is offered.
+  for(let i=5;i<points.length-5;i++){
+   const p=points[i];let isLow=true;
+   for(let j=i-5;j<=i+5;j++){if(j!==i&&points[j].l<=p.l){isLow=false;break;}}
+   if(!isLow)continue;
+   const date=new Date(p.x).toISOString().slice(0,10);
+   if(confirmedDates.has(date))continue;
+   found.push({date,price:p.l});
   }
+  cycleCandidates=found;
+  setText("cycle-scan-status","Scan complete. "+found.length+" potential swing low candidate(s) found. Review before confirming.");
+  renderCyclePanel();
+ }catch(error){
+  setText("cycle-scan-status","Could not scan daily history: "+error.message);
+  if(showMessage)console.warn(error);
+ }finally{dailyScanBusy=false;}
 }
 
-function reloadCurrent(){
-  if(selected) selectAsset(selected);
+/* Drawing tools: coordinates are saved as chart time + price values. */
+function setDrawingMode(mode){
+ drawingMode=mode;
+ const layer=$("drawing-layer");
+ layer.classList.toggle("enabled",mode!=="select");
+ layer.style.pointerEvents=mode==="select"?"none":"auto";
+ $("market-chart").style.pointerEvents=mode==="select"?"auto":"none";
+ ["draw-select","draw-line","draw-free"].forEach(id=>$(id).classList.remove("active"));
+ $("draw-"+(mode==="line"?"line":mode==="free"?"free":"select")).classList.add("active");
+ const hints={
+  select:"Select mode: tap a drawing to select it, then use Delete selected.",
+  line:"Straight line: touch/click the chart, drag to the second point, then release.",
+  free:"Scribble: draw directly on the chart with your finger or mouse."
+ };
+ setText("draw-hint",hints[mode]);
 }
+function resizeDrawingLayer(){
+ const layer=$("drawing-layer"),rect=layer.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+ if(!rect.width||!rect.height)return;
+ layer.width=Math.round(rect.width*dpr);layer.height=Math.round(rect.height*dpr);
+ const ctx=layer.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);
+ renderDrawingLayer();
+}
+function valueToPixel(point){
+ if(!chart)return null;
+ const x=chart.scales.x.getPixelForValue(point.x),y=chart.scales.y.getPixelForValue(point.y);
+ if(!Number.isFinite(x)||!Number.isFinite(y))return null;
+ return {x,y};
+}
+function pixelToValue(x,y){
+ if(!chart)return null;
+ const rect=$("drawing-layer").getBoundingClientRect();
+ const px=x-rect.left,py=y-rect.top;
+ const time=chart.scales.x.getValueForPixel(px),price=chart.scales.y.getValueForPixel(py);
+ if(!Number.isFinite(time)||!Number.isFinite(price))return null;
+ return {x:time,y:price};
+}
+function renderDrawingLayer(){
+ const layer=$("drawing-layer");if(!layer)return;
+ const rect=layer.getBoundingClientRect();if(!rect.width||!rect.height)return;
+ const dpr=window.devicePixelRatio||1;
+ if(layer.width!==Math.round(rect.width*dpr)||layer.height!==Math.round(rect.height*dpr)){
+  layer.width=Math.round(rect.width*dpr);layer.height=Math.round(rect.height*dpr);
+ }
+ const ctx=layer.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,rect.width,rect.height);
+ if(!chart)return;
+ const list=currentDrawings();
+ list.forEach((drawing,index)=>{
+  const points=drawing.points||[];if(points.length<2)return;
+  const pixels=points.map(valueToPixel);if(pixels.some(p=>!p))return;
+  ctx.beginPath();ctx.lineWidth=index===selectedDrawing?3:2;
+  ctx.strokeStyle=index===selectedDrawing?"#e8bd63":(drawing.color||"#6aa9ff");
+  ctx.lineCap="round";ctx.lineJoin="round";
+  ctx.moveTo(pixels[0].x,pixels[0].y);
+  if(drawing.type==="line")ctx.lineTo(pixels[pixels.length-1].x,pixels[pixels.length-1].y);
+  else pixels.slice(1).forEach(p=>ctx.lineTo(p.x,p.y));
+  ctx.stroke();
+ });
+ if(currentStroke&&currentStroke.points.length){
+  const pixels=currentStroke.points.map(valueToPixel).filter(Boolean);
+  if(pixels.length>1){
+   ctx.beginPath();ctx.strokeStyle="#e8bd63";ctx.lineWidth=2;ctx.lineCap="round";ctx.lineJoin="round";
+   ctx.moveTo(pixels[0].x,pixels[0].y);pixels.slice(1).forEach(p=>ctx.lineTo(p.x,p.y));ctx.stroke();
+  }
+ }
+}
+function pointerPosition(event){return {x:event.clientX,y:event.clientY};}
+function findDrawingAt(x,y){
+ const list=currentDrawings();let best=-1,bestDistance=15;
+ list.forEach((drawing,index)=>{
+  const pixels=(drawing.points||[]).map(valueToPixel).filter(Boolean);
+  for(let i=1;i<pixels.length;i++){
+   const a=pixels[i-1],b=pixels[i],dx=b.x-a.x,dy=b.y-a.y;
+   const length=dx*dx+dy*dy||1;
+   const t=Math.max(0,Math.min(1,((x-a.x)*dx+(y-a.y)*dy)/length));
+   const distance=Math.hypot(x-(a.x+t*dx),y-(a.y+t*dy));
+   if(distance<bestDistance){bestDistance=distance;best=index;}
+  }
+ });
+ return best;
+}
+const drawingLayer=$("drawing-layer");
+drawingLayer.addEventListener("pointerdown",event=>{
+ if(!chart||drawingMode==="select")return;
+ event.preventDefault();drawingLayer.setPointerCapture(event.pointerId);
+ const point=pixelToValue(event.clientX,event.clientY);if(!point)return;
+ currentStroke={type:drawingMode,points:[point]};
+ renderDrawingLayer();
+});
+drawingLayer.addEventListener("pointermove",event=>{
+ if(!currentStroke)return;
+ event.preventDefault();
+ const point=pixelToValue(event.clientX,event.clientY);if(!point)return;
+ const last=currentStroke.points[currentStroke.points.length-1];
+ if(Math.abs(point.x-last.x)>0||Math.abs(point.y-last.y)>0)currentStroke.points.push(point);
+ renderDrawingLayer();
+});
+function finishStroke(){
+ if(!currentStroke)return;
+ if(currentStroke.points.length>=2){
+  currentDrawings().push({type:currentStroke.type,points:currentStroke.points,color:"#6aa9ff"});
+  saveDrawings();selectedDrawing=currentDrawings().length-1;
+ }
+ currentStroke=null;renderDrawingLayer();
+}
+drawingLayer.addEventListener("pointerup",finishStroke);
+drawingLayer.addEventListener("pointercancel",finishStroke);
+drawingLayer.addEventListener("click",event=>{
+ if(drawingMode!=="select"||!chart)return;
+ const rect=drawingLayer.getBoundingClientRect();
+ selectedDrawing=findDrawingAt(event.clientX-rect.left,event.clientY-rect.top);
+ renderDrawingLayer();
+});
+$("draw-select").addEventListener("click",()=>setDrawingMode("select"));
+$("draw-line").addEventListener("click",()=>setDrawingMode("line"));
+$("draw-free").addEventListener("click",()=>setDrawingMode("free"));
+$("draw-undo").addEventListener("click",()=>{
+ const list=currentDrawings();if(list.length){list.pop();selectedDrawing=-1;saveDrawings();renderDrawingLayer();}
+});
+$("draw-delete").addEventListener("click",()=>{
+ const list=currentDrawings();
+ if(selectedDrawing>=0&&selectedDrawing<list.length){list.splice(selectedDrawing,1);selectedDrawing=-1;saveDrawings();renderDrawingLayer();}
+ else setText("draw-hint","Select a drawing first, then press Delete selected.");
+});
+$("draw-clear").addEventListener("click",()=>{
+ if(!currentDrawings().length)return;
+ if(confirm("Clear all drawings for "+(selected?selected.short:"this asset")+"?")){
+  drawings[drawingKey()]=[];selectedDrawing=-1;saveDrawings();renderDrawingLayer();
+ }
+});
+window.addEventListener("resize",resizeDrawingLayer);
 
 function addAsset(symbol,name){
-  symbol = String(symbol || "").trim().toUpperCase();
-  name = String(name || "").trim();
-
-  if(!symbol) return;
-
-  if(assets.some(a=>a.symbol === symbol)){
-    alert("That asset is already in your watchlist.");
-    return;
-  }
-
-  const short = symbol.split("/")[0].slice(0,10);
-  const asset = {
-    symbol,
-    name:name || short,
-    short,
-    price:null,
-    priceUpdated:null
-  };
-
-  assets.push(asset);
-  saveAssets();
-  $("asset-modal").classList.remove("open");
-  $("new-symbol").value = "";
-  $("modal-symbol").value = "";
-  $("modal-name").value = "";
-
-  renderList();
-  selectAsset(asset);
+ symbol=String(symbol||"").trim().toUpperCase();name=String(name||"").trim();
+ if(!symbol)return;
+ if(assets.some(a=>a.symbol===symbol)){alert("That asset is already in your watchlist.");return;}
+ const short=symbol.split("/")[0].slice(0,10);
+ const asset={symbol,name:name||short,short,price:null,priceUpdated:null};
+ assets.push(asset);saveAssets();$("asset-modal").classList.remove("open");
+ $("new-symbol").value="";$("modal-symbol").value="";$("modal-name").value="";
+ renderList();selectAsset(asset);
 }
 
-document.querySelectorAll(".range-btn").forEach(button=>{
-  button.addEventListener("click",()=>{
-    selectedRange = button.dataset.range;
-    setActiveButtons();
-    reloadCurrent();
-  });
-});
-
-document.querySelectorAll(".interval-btn").forEach(button=>{
-  button.addEventListener("click",()=>{
-    candleInterval = button.dataset.interval;
-    setActiveButtons();
-    reloadCurrent();
-  });
-});
-
-$("line-btn").addEventListener("click",()=>{
-  chartStyle = "line";
-  setActiveButtons();
-  if(latestPoints.length) drawChart(latestPoints);
-});
-
-$("candle-btn").addEventListener("click",()=>{
-  chartStyle = "candles";
-  setActiveButtons();
-  if(latestPoints.length) drawChart(latestPoints);
-});
-
-$("zoom-in").addEventListener("click",()=>{
-  if(chart) chart.zoom(1.25);
-});
-
-$("zoom-out").addEventListener("click",()=>{
-  if(chart) chart.zoom(.8);
-});
-
-$("reset-zoom").addEventListener("click",()=>{
-  if(chart) chart.resetZoom();
-});
-
+document.querySelectorAll(".range-btn").forEach(button=>button.addEventListener("click",()=>{
+ selectedRange=button.dataset.range;setActiveButtons();reloadCurrent();
+}));
+document.querySelectorAll(".interval-btn").forEach(button=>button.addEventListener("click",()=>{
+ candleInterval=button.dataset.interval;setActiveButtons();reloadCurrent();
+}));
+$("line-btn").addEventListener("click",()=>{chartStyle="line";setActiveButtons();if(latestPoints.length)drawChart(latestPoints);});
+$("candle-btn").addEventListener("click",()=>{chartStyle="candles";setActiveButtons();if(latestPoints.length)drawChart(latestPoints);});
+$("zoom-in").addEventListener("click",()=>{if(chart)chart.zoom(1.25);renderDrawingLayer();});
+$("zoom-out").addEventListener("click",()=>{if(chart)chart.zoom(.8);renderDrawingLayer();});
+$("reset-zoom").addEventListener("click",()=>{if(chart)chart.resetZoom();renderDrawingLayer();});
 $("refresh-btn").addEventListener("click",reloadCurrent);
-
 $("expand-btn").addEventListener("click",()=>{
-  expanded = !expanded;
-  $("chart-wrap").style.height = expanded ? "70vh" : "390px";
-  $("expand-btn").textContent = expanded ? "Collapse" : "Expand";
-  if(chart) chart.resize();
+ expanded=!expanded;$("chart-wrap").style.height=expanded?"70vh":"390px";
+ $("expand-btn").textContent=expanded?"Collapse":"Expand";if(chart)chart.resize();resizeDrawingLayer();
 });
-
 $("add-asset").addEventListener("click",()=>{
-  const value = $("new-symbol").value.trim();
-  if(!value) return;
-
-  $("modal-symbol").value = value.toUpperCase();
-  $("modal-name").value = "";
-  $("asset-modal").classList.add("open");
+ const value=$("new-symbol").value.trim();if(!value)return;
+ $("modal-symbol").value=value.toUpperCase();$("modal-name").value="";$("asset-modal").classList.add("open");
 });
+$("cancel-add").addEventListener("click",()=>$("asset-modal").classList.remove("open"));
+$("save-add").addEventListener("click",()=>addAsset($("modal-symbol").value,$("modal-name").value));
+$("modal-symbol").addEventListener("keydown",e=>{if(e.key==="Enter")$("save-add").click();});
+$("modal-name").addEventListener("keydown",e=>{if(e.key==="Enter")$("save-add").click();});
+$("new-symbol").addEventListener("keydown",e=>{if(e.key==="Enter")$("add-asset").click();});
+$("asset-modal").addEventListener("click",e=>{if(e.target===$("asset-modal"))$("asset-modal").classList.remove("open");});
+$("save-cycle-low").addEventListener("click",saveManualCycleLow);
+$("scan-cycle").addEventListener("click",()=>scanCycleLows(true));
 
-$("cancel-add").addEventListener("click",()=>{
-  $("asset-modal").classList.remove("open");
-});
-
-$("save-add").addEventListener("click",()=>{
-  addAsset($("modal-symbol").value,$("modal-name").value);
-});
-
-$("modal-symbol").addEventListener("keydown",event=>{
-  if(event.key === "Enter") $("save-add").click();
-});
-
-$("modal-name").addEventListener("keydown",event=>{
-  if(event.key === "Enter") $("save-add").click();
-});
-
-$("new-symbol").addEventListener("keydown",event=>{
-  if(event.key === "Enter") $("add-asset").click();
-});
-
-$("asset-modal").addEventListener("click",event=>{
-  if(event.target === $("asset-modal")){
-    $("asset-modal").classList.remove("open");
-  }
-});
-
-renderList();
-setActiveButtons();
-
-if(selected){
-  selectAsset(selected);
-}else{
-  clearSelectedView();
-}
+renderList();setActiveButtons();resizeDrawingLayer();
+if(selected)selectAsset(selected);else clearSelectedView();
 </script>
 </body>
 </html>
