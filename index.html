@@ -1131,12 +1131,21 @@ resizeDrawingLayer();
 if(selected)selectAsset(selected);
 else clearSelectedView();
 
-/* Welcome screen: appears on every fresh page load */
-document.body.classList.add("welcome-active");
-$("enter-market").addEventListener("click",()=>{
- $("welcome-screen").style.display="none";
- document.body.classList.remove("welcome-active");
-});
+/* Welcome screen with session memory */
+const welcomeScreen = $("welcome-screen");
+
+if (sessionStorage.getItem("mn-entered") === "1") {
+  welcomeScreen.style.display = "none";
+  document.body.classList.remove("welcome-active");
+} else {
+  document.body.classList.add("welcome-active");
+
+  $("enter-market").addEventListener("click", () => {
+    sessionStorage.setItem("mn-entered", "1");
+    welcomeScreen.style.display = "none";
+    document.body.classList.remove("welcome-active");
+  });
+}
 
 </script>
 </body>
