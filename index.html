@@ -37,14 +37,19 @@ button{cursor:pointer}
  #080d16;
 }
 .welcome-content{width:100%;max-width:520px;position:relative;z-index:2}
-.welcome-logo{
- display:block;
- width:min(78vw,340px);
- max-height:210px;
- object-fit:contain;
+
+/* MARKET NOMAD TEXT BRANDING */
+.welcome-mark{
+ font-size:36px;
+ font-weight:850;
+ letter-spacing:3px;
+ color:#ffffff;
+ text-align:center;
  margin:0 auto 18px;
- filter:drop-shadow(0 8px 28px rgba(0,0,0,.45));
+ text-shadow:0 5px 25px rgba(0,0,0,.5);
 }
+.welcome-mark span{color:var(--green)}
+
 .welcome-subtitle{
  color:var(--muted);font-size:12px;letter-spacing:3px;font-weight:750
 }
@@ -198,7 +203,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
 <!-- WELCOME / PRESS TO ENTER SCREEN -->
 <div id="welcome-screen">
  <div class="welcome-content">
-  <img class="welcome-logo" src="/4C1EE4DF-C19C-490D-A310-9CA987DF30EB.png" alt="Market Nomad logo">
+  <div class="welcome-mark">MARKET <span>NOMAD</span></div>
   <div class="welcome-subtitle">YOUR PERSONAL MARKET DASHBOARD</div>
   <div class="welcome-line"></div>
   <div class="welcome-tagline">Explore the Markets.</div>
