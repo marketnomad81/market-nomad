@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080d16">
+<link rel="apple-touch-icon" href="/4C1EE4DF-C19C-490D-A310-9CA987DF30EB.png">
 <title>Market Nomad</title>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -31,15 +32,19 @@ button{cursor:pointer}
  display:flex;align-items:center;justify-content:center;
  padding:24px;overflow:hidden;text-align:center;
  background:
- radial-gradient(ellipse at 50% 42%,rgba(37,214,154,.15),transparent 48%),
- linear-gradient(145deg,#080d16,#101c2b 55%,#080d16);
+ linear-gradient(180deg,rgba(4,10,16,.42),rgba(4,10,16,.78)),
+ url("/0B1512F4-B1A2-4BB7-B4E6-B95A4BB15638.png") center center / cover no-repeat,
+ #080d16;
 }
 .welcome-content{width:100%;max-width:520px;position:relative;z-index:2}
-.welcome-mark{
- font-size:clamp(34px,8vw,52px);
- font-weight:950;letter-spacing:4px;margin-bottom:12px
+.welcome-logo{
+ display:block;
+ width:min(78vw,340px);
+ max-height:210px;
+ object-fit:contain;
+ margin:0 auto 18px;
+ filter:drop-shadow(0 8px 28px rgba(0,0,0,.45));
 }
-.welcome-mark span{color:var(--green)}
 .welcome-subtitle{
  color:var(--muted);font-size:12px;letter-spacing:3px;font-weight:750
 }
@@ -193,7 +198,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
 <!-- WELCOME / PRESS TO ENTER SCREEN -->
 <div id="welcome-screen">
  <div class="welcome-content">
-  <div class="welcome-mark">MARKET <span>NOMAD</span></div>
+  <img class="welcome-logo" src="/4C1EE4DF-C19C-490D-A310-9CA987DF30EB.png" alt="Market Nomad logo">
   <div class="welcome-subtitle">YOUR PERSONAL MARKET DASHBOARD</div>
   <div class="welcome-line"></div>
   <div class="welcome-tagline">Explore the Markets.</div>
@@ -1146,7 +1151,6 @@ if (sessionStorage.getItem("mn-entered") === "1") {
     document.body.classList.remove("welcome-active");
   });
 }
-
 </script>
 </body>
 </html>
